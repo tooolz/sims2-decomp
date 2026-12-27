@@ -6943,6 +6943,7 @@
  "?PopulateGrid@cTSWinProcStackableInventoryPopup@@QAEXXZ": "a07851bd",
  "?Position@cTSWinProcPIP@@QAEX_N@Z": "a076deb6",
  "?PositionToLocation@@YA?AUcTSLocation@@ABUcVector3@@@Z": "a07ddd90",
+ "?PostLayoutChildren@cHTMLContainerElement@@QAEXXZ": "a098b383",
  "?PostLayoutContainer@cHTMLContainerElement@@QAEXXZ": "a098b3c2",
  "?PostLoadPart@cTSObject@@QAEXHH@Z": "a053aa80",
  "?PostLoadProducts@cTSWinProcCatalog@@QAEXXZ": "a0751f6c",

@@ -6112,6 +6112,7 @@
    "?Layout@cHTMLContainerElement@@UAEXAAVcHTMLDrawContext@@@Z": "a098a7a2",
    "?LayoutContainer@cHTMLContainerElement@@QAEXAAVcHTMLDrawContext@@@Z": "a098b2ce",
    "?Pick@cHTMLContainerElement@@UAEHAAPAVcHTMLElement@@JJ@Z": "a098925a",
+   "?PostLayoutContainer@cHTMLContainerElement@@QAEXXZ": "a098b3c2",
    "?_Calculate_growth@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@ABEII@Z": "a09874da",
    "?_Change_array@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@std@@@std@@AAEXQAPAVcHTMLElement@@II@Z": "a0987537",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",

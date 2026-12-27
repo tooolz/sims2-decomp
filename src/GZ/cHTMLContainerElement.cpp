@@ -35,6 +35,17 @@ public:
     cRZRect mScreenArea;  // guess
 };
 
+class cHTMLTableElement {  // guess
+public:
+    long GetCellPadding();  // guess
+};
+
+class cHTMLTableRow {  // guess
+public:
+    char mUnknown00[0x2c];       // guess
+    cHTMLTableElement* mpTable;  // guess
+};
+
 class cHTMLContainerElement : public cHTMLElement {  // guess
 public:
     cHTMLContainerElement();
@@ -46,8 +57,16 @@ public:
 
     void LayoutContainer(cHTMLDrawContext& context);  // guess
     void DrawContainer(cHTMLDrawContext& context);    // guess
+    void PostLayoutContainer();                       // guess
+    void PostLayoutChildren();                        // guess
 
     std::vector<cHTMLElement*> mChildren;  // guess
+};
+
+class cHTMLTD : public cHTMLContainerElement {  // guess
+public:
+    char mUnknown28[4];    // guess: second base class vtable pointer
+    cHTMLTableRow* mpRow;  // guess
 };
 
 // guess: stands in for the constructor, so the vtable is emitted here
@@ -94,6 +113,19 @@ void cHTMLContainerElement::DrawContainer(cHTMLDrawContext& context) {
         cHTMLElement* child = *it;
         if (child->IsVisible(context))
             child->Draw(context);
+    }
+}
+
+void cHTMLContainerElement::PostLayoutContainer() {
+    PostLayoutChildren();
+    // The game reads the row pointer of the derived table cell here.
+    cHTMLTableElement* table = ((cHTMLTD*)this)->mpRow->mpTable;
+    long padding = table->GetCellPadding();
+    if (padding) {
+        mScreenArea.mLeft -= padding;
+        mScreenArea.mTop -= padding;
+        mScreenArea.mRight += padding;
+        mScreenArea.mBottom += padding;
     }
 }
 
