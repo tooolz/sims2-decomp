@@ -10314,6 +10314,7 @@
  "src/TS/cScriptValue.cpp": {
   "category": "game",
   "functions": {
+   "?SetString@cScriptValue@@QAEXPBD@Z": "a0b63920",
    "?ToInt@cScriptValue@@QBEHXZ": "a0b62890"
   },
   "locals": {},

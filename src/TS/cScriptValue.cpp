@@ -1,8 +1,22 @@
 // cScriptValue: a value passed to and from SimAntics scripts.
 
+#include "IGZUnknown.h"
+
+class cITSStringPool : public cIGZUnknown {  // guess
+public:
+    virtual bool IsConfigFlagSet(int flag) = 0;  // guess
+    virtual void SetConfigFlag(int flag) = 0;    // guess
+    virtual void GarbageCollect() = 0;           // guess
+    virtual const char* GetSharedString(const char* text) = 0;  // guess
+};
+
+cITSStringPool* GetStringPool();  // guess
+
 class cScriptValue {  // guess
 public:
     int ToInt() const;
+    void SetString(const char* text);
+    void ReleaseString();  // guess
 
     unsigned char mType;  // guess
     union {       // guess
@@ -28,4 +42,10 @@ int cScriptValue::ToInt() const {
     default:
         return 0;
     }
+}
+
+void cScriptValue::SetString(const char* text) {
+    ReleaseString();
+    mType = 4;
+    mValue.mString = GetStringPool()->GetSharedString(text);
 }
