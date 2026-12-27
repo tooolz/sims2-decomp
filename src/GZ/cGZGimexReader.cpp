@@ -55,6 +55,8 @@ class cIGZPersistDBSerialRecord;
 class cIGZDBSerialRecordAsIGZFile : public cIGZUnknown {
 public:
     virtual bool SetDBSerialRecord(cIGZPersistDBSerialRecord* record);
+    virtual void Unknown10();  // guess
+    virtual cIGZFile* GetFile();  // guess
 };
 
 class cITSResourceFactory : public cIGZUnknown {
@@ -130,6 +132,14 @@ public:
 cGZGimexReader::cGZGimexReader() {}
 
 cGZGimexReader::~cGZGimexReader() {}
+
+cIGZFile* cGZGimexReader::GetInput() {
+    if (mpFile)
+        return mpFile;
+    if (mRecordFile)
+        return mRecordFile->GetFile();
+    return 0;
+}
 
 bool cGZGimexReader::QueryInterface(uint32 id, void** out) {
     switch (id) {
