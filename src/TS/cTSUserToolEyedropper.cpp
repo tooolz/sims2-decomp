@@ -248,7 +248,6 @@ class cITSCatalogProduct : public virtual cITSProductRoot, public virtual cITSPr
 public:
     virtual void Product00();
 };
-
 class cITSProductCatalog {  // guess
 public:
 #define V(n) virtual void Catalog##n();
@@ -274,6 +273,13 @@ public:
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
 extern const uint32 kEyedropperTipColor;  // guess
+
+// guess: a reference-counted handle member (destructor at a0ae8870, Clear at a0ae8a00).
+class cSceneHandle {  // guess
+public:
+    ~cSceneHandle();
+    uint32 mHandle;  // guess
+};
 
 class cTSUserToolEyedropper : public cTSUserToolBuyBuild {
 public:
@@ -307,10 +313,12 @@ public:
     int mWallProduct;    // guess
     int mAwningProduct;  // guess
     tProductPtr<cITSThumbnailAnimator> mAnimator;  // guess
-    uint32 mUnknownA4;
+    cSceneHandle mUnknownA4;  // guess
 };
 
 cTSUserToolEyedropper::cTSUserToolEyedropper() {}  // guess
+
+cTSUserToolEyedropper::~cTSUserToolEyedropper() {}
 
 void cTSUserToolEyedropper::StateChange(uint32 state) {
     switch (static_cast<uint16>(state)) {
