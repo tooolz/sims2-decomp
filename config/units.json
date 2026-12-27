@@ -9662,6 +9662,7 @@
  "src/TS/cHitPropertySetTrackResource.cpp": {
   "category": "game",
   "functions": {
+   "??0cHitPropertySetTrackResource@@QAE@ABUcGZPersistResourceKey@@@Z": "a0b2ced5",
    "??_GcHitPropertySetTrackResource@@UAEPAXI@Z": "a0b2d244"
   },
   "locals": {},
