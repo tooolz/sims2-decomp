@@ -25891,6 +25891,7 @@
    "?QueryInterface@cTSWinProcRelationshipThumbnail@@UAE_NIPAPAX@Z": "a065fbff",
    "?SetRelationship@cTSWinProcRelationshipThumbnail@@UAEXPAVcITSUIBridgeRelationshipInfo@@_N@Z": "a065fd7e",
    "?SetSelected@cTSWinProcRelationshipThumbnail@@UAEX_N@Z": "a0660088",
+   "?UpdateUnknown1@cTSWinProcRelationshipThumbnail@@QAEXXZ": "a0660e92",
    "?onCommand@cTSWinProcRelationshipThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a066147f",
    "?onDetach@cTSWinProcRelationshipThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06616c1"
   },

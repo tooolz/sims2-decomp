@@ -173,7 +173,7 @@ public:
     virtual void Button32();
     virtual void Button33();
     virtual void Button34();
-    virtual void SetCaption(const cIGZString& text);  // guess
+    virtual void SetCaption(const cIGZString* text);  // guess
 };
 
 void PlayCatalogSound(int window, int type, uint32 sound, int id, int data);
@@ -311,6 +311,9 @@ public:
     virtual void Info03();
     virtual void Info04();
     virtual uint32 GetGUID();  // guess
+    virtual void Info05();
+    virtual void Info06();
+    virtual cIGZString* GetName();  // guess
 };
 
 class cITSWinProcStepFillBar : public cIGZUnknown {  // guess
@@ -529,5 +532,11 @@ void cTSWinProcRelationshipThumbnail::SetSelected(bool selected) {
         } else {
             mButton->Uncheck();
         }
+    }
+}
+
+void cTSWinProcRelationshipThumbnail::UpdateUnknown1() {
+    if (mButton) {
+        mButton->SetCaption(mInfo->GetName());
     }
 }
