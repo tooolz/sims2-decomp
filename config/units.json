@@ -15543,6 +15543,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSObjectFileManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?ShutdownObjectFiles@@YAXXZ": "a01f42b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSObjectFileRef.cpp": {
   "category": "game",
   "functions": {
@@ -16591,6 +16599,14 @@
   "category": "game",
   "functions": {
    "?ForwardToPart@cTSPerson@@UAE_NH@Z": "a0518c40"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSPersonCareer.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsCareerKnown@@YA_NI@Z": "a054b020"
   },
   "locals": {},
   "profile": "cpp"
