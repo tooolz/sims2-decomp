@@ -11402,11 +11402,15 @@
   "category": "game",
   "functions": {
    "?AddRef@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02239ab",
+   "?ClearAll@cTSAudioTSObjectUpdateDemon@@QAE_NXZ": "a0229d02",
    "?Init@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229d1e",
    "?OnTick@cTSAudioTSObjectUpdateDemon@@UAE_NI@Z": "a0229e45",
    "?QueryInterface@cTSAudioTSObjectUpdateDemon@@UAE_NIPAPAX@Z": "a0229e98",
    "?Release@cTSAudioTSObjectUpdateDemon@@UAEIXZ": "a02252e3",
+   "?RotateMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a05e",
+   "?Seconds@cTSAudioTSObjectUpdateDemon@@QAEIXZ": "a022a07f",
    "?Shutdown@cTSAudioTSObjectUpdateDemon@@UAE_NXZ": "a0229fbc",
+   "?UpdateAllMonitors@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022ab39",
    "?UpdatePlayingSounds@cTSAudioTSObjectUpdateDemon@@QAEXXZ": "a022a593"
   },
   "locals": {},

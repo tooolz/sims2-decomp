@@ -95,7 +95,7 @@ struct cTSMessageRegistration {  // guess
     void Register(cIGZMessageTarget2* target, int priority);
     void Unregister(cIGZMessageTarget2* target, int priority);
 
-    uint32 mData[4];  // guess, ends at 0x34
+    uint32 mData[2];  // guess, ends at 0x2c
 };
 
 class cRZStopwatch {
@@ -106,9 +106,18 @@ public:
     uint32 mData[6];  // guess, 0x18 bytes
 };
 
+// Elements of the list at 0x2c: 32-bit ids.
+class cTSAudioTSObjectUpdateMonitor {  // guess
+public:
+    void Update();  // guess
+    uint32 GetID();  // guess
+};
+
+// Elements of the list at 0x34: 16-bit ids.
 class cTSAudioTSObjectUpdateSound {  // guess
 public:
     void Update();  // guess
+    uint16 GetID();  // guess
 };
 
 class cTSAudioTSObjectUpdateDemon : public cITSAudioTSObjectUpdateDemon,
@@ -132,13 +141,23 @@ public:
     void UpdatePlayingSounds();
     void DoNextRayCast();
     void UpdateAllMonitors();
+    uint32 Seconds();  // guess
+    bool ClearAll();   // guess
+    void ClearMonitors();  // guess
+    void ClearSounds();    // guess
+    void RotateMonitors();  // guess
+    cTSAudioTSObjectUpdateMonitor* FindSound(uint32 id);    // guess
+    cTSAudioTSObjectUpdateSound* FindMonitor(uint16 id);    // guess
 
     cTSMessageRegistration mMessages;                        // 0x24, guess
+    std::list<cTSAudioTSObjectUpdateMonitor*> mMonitors;     // 0x2c, guess
     std::list<cTSAudioTSObjectUpdateSound*> mPlayingSounds;  // 0x34, guess
     uint32 mUnknown3c;                                       // guess
     cRZStopwatch mStopwatch;                                 // 0x40, guess
     uint32 mUnknown58;                                       // guess
     uint32 mUnknown5c;                                       // guess
+    uint32 mUnknown60;                                       // guess
+    uint32 mUnknown64;                                       // guess
 };
 
 bool cTSAudioTSObjectUpdateDemon::QueryInterface(uint32 id, void** out) {
@@ -233,4 +252,46 @@ void cTSAudioTSObjectUpdateDemon::UpdatePlayingSounds() {
          it != end; ++it) {
         (*it)->Update();
     }
+}
+
+void cTSAudioTSObjectUpdateDemon::UpdateAllMonitors() {
+    // The end iterator is kept in a local: Update() may change the list.
+    for (std::list<cTSAudioTSObjectUpdateMonitor*>::iterator it = mMonitors.begin(), end = mMonitors.end();
+         it != end; ++it) {
+        (*it)->Update();
+    }
+}
+
+uint32 cTSAudioTSObjectUpdateDemon::Seconds() {
+    return mStopwatch.GetElapsed() / 1000;
+}
+
+bool cTSAudioTSObjectUpdateDemon::ClearAll() {
+    ClearMonitors();
+    ClearSounds();
+    return true;
+}
+
+void cTSAudioTSObjectUpdateDemon::RotateMonitors() {
+    // Move the first element to the back of the list.
+    mPlayingSounds.push_back(mPlayingSounds.front());
+    mPlayingSounds.pop_front();
+}
+
+cTSAudioTSObjectUpdateMonitor* cTSAudioTSObjectUpdateDemon::FindSound(uint32 id) {
+    // The game searches the list at 0x2c here (the name is a guess).
+    for (std::list<cTSAudioTSObjectUpdateMonitor*>::iterator it = mMonitors.begin(), end = mMonitors.end();
+         it != end; ++it) {
+        if ((*it)->GetID() == id) return *it;
+    }
+    return 0;
+}
+
+cTSAudioTSObjectUpdateSound* cTSAudioTSObjectUpdateDemon::FindMonitor(uint16 id) {
+    // The game searches the list at 0x34 here (the name is a guess).
+    for (std::list<cTSAudioTSObjectUpdateSound*>::iterator it = mPlayingSounds.begin(), end = mPlayingSounds.end();
+         it != end; ++it) {
+        if ((*it)->GetID() == id) return *it;
+    }
+    return 0;
 }
