@@ -5918,6 +5918,7 @@
  "?CreateParser@cGZExpatXmlParser@@QAE_NXZ": "a01ab665",
  "?CreatePlacementMarkers@cTSUserToolElevator@@QAEXXZ": "a06a02a5",
  "?CreateSim@cTSUISimEditorLite@@QAEJII@Z": "a05eb2f1",
+ "?CreateSimFromNeighbor@cTSUISimEditorLite@@QAEJJ@Z": "a0753363",
  "?CreateSocket@cRZNetSocket@@UAE_NXZ": "a0999cb2",
  "?CreateSound@cHitChannel@@QAEXXZ": "a0b31e70",
  "?CreateTexturePages@cGZDrawFontRenderer@@QAEXXZ": "a08c2d10",

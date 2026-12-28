@@ -20,6 +20,7 @@ class cAutoPtr {  // guess
 public:
     cAutoPtr() : mPtr(0) {}
     ~cAutoPtr();
+    cAutoPtr& operator=(T* p);
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -36,9 +37,15 @@ public:
 class cITSSimDescription : public cIGZUnknown {  // guess
 public:
 #define V(n) virtual void Description##n();
-    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
-    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36)
-    V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) V(51) V(52) V(53)
+    virtual void Description03(cGZMessage& message);  // guess
+    V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28)
+    virtual uint32 Description29();  // guess
+    V(30) V(31) V(32) V(33) V(34) V(35) V(36)
+    V(37) V(38) V(39) V(40)
+    virtual void Description41();  // guess
+    virtual void* Description42(uint32 a, uint32 b);  // guess
+    V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) V(51) V(52) V(53)
     V(54) V(55) V(56) V(57) V(58) V(59) V(60) V(61) V(62) V(63) V(64) V(65) V(66) V(67)
     virtual void SetHairColor(uint32 color);  // guess
     V(69) V(70) V(71) V(72) V(73) V(74) V(75) V(76) V(77) V(78) V(79) V(80) V(81) V(82) V(83) V(84) V(85)
@@ -93,12 +100,21 @@ public:
     virtual void UpdateUI(uint32 flags);
 };
 
+// The editor's data block, reached at offset 0x30 of the lite editor.  // guess
+class SimEditorData {  // guess
+public:
+    void SetNeighborById(long id);  // guess
+
+    char mData00[8];  // guess
+};
+
 class cTSUISimEditorBase : public cITSUISimEditor {  // guess
 public:
     ~cTSUISimEditorBase();
     virtual void UpdateModel(bool a, bool b);
 
-    char mBaseData[0x30 - 4];  // guess
+    char mBaseData[0x28 - 4];  // guess
+    SimEditorData mData;       // guess, at 0x30
 };
 
 class cTSUISimEditorLite : public cRZUnknown, public cTSUISimEditorBase {
@@ -112,13 +128,22 @@ public:
     virtual void SetCurrentSim(void* sim);
     virtual void SetHairColor(uint32 color);
 
-    char mData38[0x68 - 0x38];             // guess
+    char mData38[0x60 - 0x38];             // guess
+    cITSSimDescription* mEditedSim;        // guess, at 0x60
+    char mData64[0x68 - 0x64];             // guess
     cITSSimView* mView;                    // guess
     char mData6c[0x310 - 0x6c];            // guess
     cAutoPtr<cITSSimDescription> mSim;     // guess
     uint32 mHairColor;                     // guess
     cRZAutoRefCount<cIGZWin> mWindow;      // guess
     uint32 mData31c;                       // guess
+
+    long CreateSimFromNeighbor(long neighborId);  // guess
+    long CopySim(long neighborId);                // guess
+    cITSSimDescription* GetWindow();              // guess
+    void SetWindow(cITSSimDescription* sim);      // guess
+    uint32 GetHairTone();                         // guess
+    void NotifyComponentChange(uint32 what);      // guess
 };
 
 cTSUISimEditorLite::cTSUISimEditorLite() {}  // guess
@@ -155,4 +180,33 @@ void cTSUISimEditorLite::SetCurrentSim(void* sim) {
 
 void cTSUISimEditorLite::SetHairColor(uint32 color) {
     mHairColor = color;
+}
+
+long cTSUISimEditorLite::CopySim(long neighborId) {
+    long result = CreateSimFromNeighbor(neighborId);
+    mData.SetNeighborById(result);
+    return result;
+}
+
+cITSSimDescription* cTSUISimEditorLite::GetWindow() {
+    return mSim;
+}
+
+void cTSUISimEditorLite::SetWindow(cITSSimDescription* sim) {
+    mSim = sim;
+}
+
+uint32 cTSUISimEditorLite::GetHairTone() {
+    return mEditedSim->Description29();
+}
+
+void cTSUISimEditorLite::NotifyComponentChange(uint32 what) {
+    if (mSim) {
+        cGZMessage message;
+        message.mType = 3;
+        message.mData1 = 0xaea5b721;
+        message.mData2 = what;
+        message.mData3 = 0;
+        mSim->Description03(message);
+    }
 }

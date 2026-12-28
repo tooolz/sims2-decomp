@@ -21515,6 +21515,10 @@
   "category": "game",
   "functions": {
    "??_GcTSUISimEditorLite@@UAEPAXI@Z": "a05eb2b0",
+   "?CopySim@cTSUISimEditorLite@@QAEJJ@Z": "a05eb2d2",
+   "?GetHairTone@cTSUISimEditorLite@@QAEIXZ": "a05eb51a",
+   "?GetWindow@cTSUISimEditorLite@@QAEPAVcITSSimDescription@@XZ": "a05eb522",
+   "?NotifyComponentChange@cTSUISimEditorLite@@QAEXI@Z": "a05ebb25",
    "?QueryInterface@cTSUISimEditorLite@@UAE_NIPAPAX@Z": "a05eb60f",
    "?SetCurrentSim@cTSUISimEditorLite@@UAEXPAX@Z": "a05eb58b",
    "?SetHairColor@cTSUISimEditorLite@@UAEXI@Z": "a05eba0e",
