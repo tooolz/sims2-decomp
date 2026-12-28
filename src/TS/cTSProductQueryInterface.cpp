@@ -1,6 +1,7 @@
-// cTSProduct::QueryInterface and the small forwarding accessors of cTSProduct.
-// Own file: the class layout this needs (virtual base at +0x100 of the
-// most-derived object) differs from the layout guessed in src/TS/cTSProduct.cpp.
+// cTSProduct::QueryInterface.
+// Own file: needs the real virtual-base layout (the virtual base subobject is
+// reached through the vbtable at this-0xfc), which differs from the flat layout
+// guessed in src/TS/cTSProduct.cpp.
 #include "IGZUnknown.h"
 
 // guess: names inferred from behaviour.
@@ -44,15 +45,7 @@ public:
     virtual void Product34();
 };
 
-// The virtual base subobject the QueryInterface below hands out.
-class cITSCatalogProduct : public virtual cIGZUnknown {  // guess
-public:
-    virtual void CatalogProduct00();
-    virtual void CatalogProduct01();
-};
-
-class cTSProduct : public virtual cITSProduct,
-                   public virtual cITSCatalogProduct {
+class cTSProduct : public virtual cITSProduct {
 public:
     cTSProduct();
     virtual ~cTSProduct();
@@ -68,13 +61,16 @@ cTSProduct::~cTSProduct() {}
 
 bool cTSProduct::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
-    if (id == 1) {
-        // guess: id 1 is the IID of the virtual base interface
-        *out = static_cast<cIGZUnknown*>(static_cast<cITSCatalogProduct*>(this));
-    } else if (id == 0x5adba5e3) {
-        *out = static_cast<cITSCatalogProduct*>(this);
-    } else {
-        return false;
+    switch (id) {
+        case 1:
+            // guess: id 1 is the IID of the root interface
+            *out = static_cast<cIGZUnknown*>(this);
+            break;
+        case 0x5adba5e3:
+            *out = static_cast<cITSProduct*>(this);
+            break;
+        default:
+            return false;
     }
     AddRef();
     return true;
