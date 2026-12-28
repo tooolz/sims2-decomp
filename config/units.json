@@ -26013,8 +26013,10 @@
    "??_GcTSWinProcPanelChemistry@@UAEPAXI@Z": "a078975e",
    "?DoWinProcMessage@cTSWinProcPanelChemistry@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a078977d",
    "?Init@cTSWinProcPanelChemistry@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0789df0",
+   "?LayoutThumbnails@cTSWinProcPanelChemistry@@QAEXXZ": "a0789a6d",
    "?QueryInterface@cTSWinProcPanelChemistry@@UAE_NIPAPAX@Z": "a0789a11",
    "?RefreshPanel@cTSWinProcPanelChemistry@@UAEXXZ": "a0789a7d",
+   "?SetShown@cTSWinProcPanelChemistry@@QAEX_N@Z": "a0789c20",
    "?Shutdown@cTSWinProcPanelChemistry@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0789f76",
    "?UpdateLayout@cTSWinProcPanelChemistry@@UAEXXZ": "a0789c57",
    "?clear@?$vector@V?$cThumbRef@VcTSWinProcChemistryThumbnail@@@@V?$allocator@V?$cThumbRef@VcTSWinProcChemistryThumbnail@@@@@std@@@std@@QAEXXZ": "a0225aac"

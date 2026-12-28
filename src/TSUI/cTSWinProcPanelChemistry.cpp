@@ -11,49 +11,37 @@ struct cGZMessage {  // guess
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    virtual void Win03();
-    virtual void Win04();
-    virtual void Win05();
-    virtual void Win06();
-    virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
-    virtual void Win10();
+    virtual void Win03(); virtual void Win04(); virtual void Win05(); virtual void Win06();
+    virtual void Win07(); virtual void Win08(); virtual void Win09(); virtual void Win10();
     virtual cIGZWin* GetParentWindow();  // guess
-    virtual void Win12();
-    virtual void Win13();
-    virtual void Win14();
-    virtual void Win15();
-    virtual void Win16();
-    virtual void Win17();
-    virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
-    virtual void Win21();
-    virtual void Win22();
-    virtual void Win23();
-    virtual void Win24();
-    virtual void Win25();
-    virtual void Win26();
-    virtual void Win27();
-    virtual void Win28();
-    virtual void Win29();
-    virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
-    virtual void Win33();
-    virtual void Win34();
-    virtual void Win35();
-    virtual void Win36();
-    virtual void Win37();
-    virtual void Win38();
-    virtual void Win39();
-    virtual void Win40();
-    virtual void Win41();
-    virtual void Win42();
+    virtual void Win12(); virtual void Win13(); virtual void Win14(); virtual void Win15();
+    virtual void Win16(); virtual void Win17(); virtual void Win18(); virtual void Win19();
+    virtual void Win20(); virtual void Win21(); virtual void Win22(); virtual void Win23();
+    virtual void Win24(); virtual void Win25(); virtual void Win26(); virtual void Win27();
+    virtual void Win28(); virtual void Win29(); virtual void Win30(); virtual void Win31();
+    virtual void Win32(); virtual void Win33(); virtual void Win34(); virtual void Win35();
+    virtual void Win36(); virtual void Win37(); virtual void Win38(); virtual void Win39();
+    virtual void Win40(); virtual void Win41(); virtual void Win42();
     virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
     virtual bool GetChildAsRecursive(uint32 id, uint32 iid, void** out);  // guess
+    virtual void Win46(); virtual void Win47(); virtual void Win48(); virtual void Win49();
+    virtual void Win50(); virtual void Win51(); virtual void Win52(); virtual void Win53();
+    virtual void Win54(); virtual void Win55(); virtual void Win56(); virtual void Win57();
+    virtual void Win58(); virtual void Win59(); virtual void Win60(); virtual void Win61();
+    virtual void Win62(); virtual void Win63(); virtual void Win64(); virtual void Win65();
+    virtual void Win66(); virtual void Win67(); virtual void Win68(); virtual void Win69();
+    virtual void Win70(); virtual void Win71(); virtual void Win72(); virtual void Win73();
+    virtual void Win74(); virtual void Win75(); virtual void Win76(); virtual void Win77();
+    virtual void Win78(); virtual void Win79(); virtual void Win80(); virtual void Win81();
+    virtual void Win82(); virtual void Win83();
+    virtual void Win84(uint32 value);  // guess: ShowWindow
+    virtual void Win85();              // guess: HideWindow
+    virtual void Win86(); virtual void Win87(); virtual void Win88(); virtual void Win89();
+    virtual void Win90(); virtual void Win91(); virtual void Win92(); virtual void Win93();
+    virtual void Win94(); virtual void Win95(); virtual void Win96(); virtual void Win97();
+    virtual void Win98(); virtual void Win99(); virtual void Win100(); virtual void Win101();
+    virtual void Win102(); virtual void Win103(); virtual void Win104(); virtual void Win105();
 };
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
@@ -66,11 +54,8 @@ public:
     virtual ~cRZWinProc4();
     virtual bool Init(cIGZWin* window, cGZMessage& message);      // guess
     virtual bool Shutdown(cIGZWin* window, cGZMessage& message);  // guess
-    virtual void Proc08();
-    virtual void Proc09();
-    virtual void Proc10();
-    virtual void Proc11();
-    virtual void Proc12();
+    virtual void Proc08(); virtual void Proc09(); virtual void Proc10();
+    virtual void Proc11(); virtual void Proc12();
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);  // guess
     uint32 mRefCount;  // guess
 };
@@ -80,15 +65,10 @@ public:
     virtual void Panel03();
     virtual void RefreshPanel();  // guess
     virtual void UpdateLayout();  // guess
-    virtual void Panel06();
-    virtual void Panel07();
-    virtual void Panel08();
-    virtual void Panel09();
-    virtual void Panel10();
-    virtual void Panel11();
+    virtual void Panel06(); virtual void Panel07(); virtual void Panel08();
+    virtual void Panel09(); virtual void Panel10(); virtual void Panel11();
     virtual void SetSubPanel(long panel);  // guess
-    virtual void Panel13();
-    virtual void Panel14();
+    virtual void Panel13(); virtual void Panel14();
     virtual cIGZWin* GetWin();             // guess
 };
 
@@ -107,6 +87,9 @@ public:
 
 class cITSCatalogOwner;
 bool CheckOwnerTree(cITSCatalogOwner* owner);  // guess
+
+// Updates one of the four chemistry thumbnail buttons.
+void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool flag, uint32 arg);  // guess
 
 class cUIDragHelper {  // guess
 public:
@@ -159,8 +142,10 @@ public:
     virtual void RefreshPanel();
     virtual void UpdateLayout();
 
-    void LoadChemistry();     // guess
-    void LayoutThumbnails();  // guess
+    void LoadChemistry();       // guess
+    void LayoutThumbnails();    // guess
+    void SetShown(bool shown);  // guess
+    void UnidentifiedPanel10(bool first, bool second);  // guess
 
     cRZAutoRefCount<cIGZWin> mPanelWindow;  // guess
     cUIDragHelper mDragHelper;              // guess
@@ -229,4 +214,28 @@ void cTSWinProcPanelChemistry::RefreshPanel() {
 
 void cTSWinProcPanelChemistry::UpdateLayout() {
     LayoutThumbnails();
+}
+
+void cTSWinProcPanelChemistry::LayoutThumbnails() {
+    if (mPanelWindow) mPanelWindow->Win105();
+}
+
+void cTSWinProcPanelChemistry::SetShown(bool shown) {
+    if (mWindow) {
+        if (shown) {
+            mWindow->Win84(1);
+        } else {
+            mWindow->Win85();
+        }
+    }
+    if (shown) Proc04();
+}
+
+void cTSWinProcPanelChemistry::UnidentifiedPanel10(bool first, bool second) {
+    if (mWindow) {
+        UpdateThumbnailButton(mWindow, 0xa1, first, 0);
+        UpdateThumbnailButton(mWindow, 0xa2, !first, 0);
+        UpdateThumbnailButton(mWindow, 0xb1, second, 0);
+        UpdateThumbnailButton(mWindow, 0xb2, !second, 0);
+    }
 }
