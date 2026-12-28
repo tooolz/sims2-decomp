@@ -27461,6 +27461,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSetPriceDialog_IsPriceText.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsPriceText@@YA_NAAVcRZString@@@Z": "a06ee3e5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TSUI/cTSWinProcSetWageDialog.cpp": {
   "category": "game",
   "functions": {
