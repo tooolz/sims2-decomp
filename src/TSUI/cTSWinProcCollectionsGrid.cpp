@@ -216,6 +216,7 @@ public:
 
 class cTSWinProcCollectionsGrid : public cTSWinProcGrid {
 public:
+    cTSWinProcCollectionsGrid();
     virtual ~cTSWinProcCollectionsGrid();
     bool SelectCollection(const cGZPersistResourceKey& key);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
@@ -226,16 +227,29 @@ public:
     virtual void Reset(bool refresh);
 
     uint32 GetThumbnailScriptID();  // guess
+    void SetCollections(std::vector<cCollectionRef>& collections);  // guess
 
     std::vector<cCollectionRef>* mCollections;  // guess
     bool mOwnsCollections;                      // guess
 };
+
+cTSWinProcCollectionsGrid::cTSWinProcCollectionsGrid()
+    : mCollections(0), mOwnsCollections(true) {
+}
 
 cTSWinProcCollectionsGrid::~cTSWinProcCollectionsGrid() {
     if (mCollections) {
         if (mOwnsCollections) delete mCollections;
         mCollections = 0;
     }
+}
+
+void cTSWinProcCollectionsGrid::SetCollections(std::vector<cCollectionRef>& collections) {
+    if (mCollections && mOwnsCollections) {
+        delete mCollections;
+    }
+    mCollections = &collections;
+    mOwnsCollections = false;
 }
 
 bool cTSWinProcCollectionsGrid::SelectCollection(const cGZPersistResourceKey& key) {

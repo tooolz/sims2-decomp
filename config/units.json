@@ -22881,6 +22881,7 @@
    "?QueryInterface@cTSWinProcCollectionsGrid@@UAE_NIPAPAX@Z": "a07d960e",
    "?Reset@cTSWinProcCollectionsGrid@@UAEX_N@Z": "a07d94c4",
    "?SelectCollection@cTSWinProcCollectionsGrid@@QAE_NABUcGZPersistResourceKey@@@Z": "a07d964c",
+   "?SetCollections@cTSWinProcCollectionsGrid@@QAEXAAV?$vector@VcCollectionRef@@V?$allocator@VcCollectionRef@@@std@@@std@@@Z": "a07d95d0",
    "?SetThumbnailItem@cTSWinProcCollectionsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07d96bc",
    "?Shutdown@cTSWinProcCollectionsGrid@@UAE_NPAX0@Z": "a07d9740",
    "?_Xrange@?$vector@VcCollectionRef@@V?$allocator@VcCollectionRef@@@std@@@std@@CAXXZ": "a01ef450",
