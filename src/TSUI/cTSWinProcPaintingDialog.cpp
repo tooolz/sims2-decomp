@@ -122,6 +122,8 @@ public:
     virtual bool OnOk();                      // guess
     virtual bool OnCancel();                  // guess
 
+    void ShowNotice(uint32 title, uint32 text, uint32 group, int a, int b, int c);  // guess
+
     cRZAutoRefCount<cIGZWin> mDialog;  // guess
 };
 
@@ -154,6 +156,8 @@ public:
     virtual uint32 GetUIScriptID();  // guess
     virtual bool OnOk();             // guess
 
+    static cITSWinProcCustomPaintingDialog* Create();  // guess
+
     bool OnSelChange();                                                   // guess
     bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);      // guess
     void ApplyPainting();   // guess
@@ -171,7 +175,13 @@ public:
     bool PreparePainting();   // guess
     void CommitPainting();    // guess
 
-    uint32 mUnknown24[39];          // guess
+    void ShowHelp();               // guess
+    bool RefreshPictures();        // guess
+    bool SetFitMode(uint32 mode);  // guess
+
+    uint32 mUnknown24[5];           // guess
+    uint32 mFitMode;                // guess
+    uint32 mUnknown3C[33];          // guess
     cWinPtr<cIGZUnknown> mPreview;  // guess
 };
 
@@ -230,4 +240,57 @@ bool cTSWinProcCustomPaintingDialog::OnOk() {
 void cTSWinProcCustomPaintingDialog::ApplyPainting() {
     ReadPainting();
     if (ValidatePainting() && PreparePainting()) CommitPainting();
+}
+
+// The picture selection changed: refresh the preview and the dialog state.
+bool cTSWinProcCustomPaintingDialog::OnSelChange() {
+    UpdateUnknown7();
+    UpdateUnknown8();
+    return true;
+}
+
+void cTSWinProcCustomPaintingDialog::ShowHelp() {
+    ShowNotice(0xe6, 0x30, 0x7f96c284, 0, 0, 0);
+}
+
+bool cTSWinProcCustomPaintingDialog::RefreshPictures() {
+    UpdateUnknown5();
+    UpdateUnknown7();
+    UpdateUnknown8();
+    return true;
+}
+
+bool cTSWinProcCustomPaintingDialog::SetFitMode(uint32 mode) {
+    if (mode != mFitMode) {
+        mFitMode = mode;
+        UpdateUnknown7();
+    }
+    UpdateUnknown6();
+    return true;
+}
+
+bool cTSWinProcCustomPaintingDialog::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (!window) return false;
+    switch (message.mData2) {
+    case 0xa1:
+        UpdateUnknown6();
+        return true;
+    case 0xa2:
+        return OnSelChange();
+    case 0xa3:
+        return RefreshPictures();
+    case 0x55550001:
+        ShowHelp();
+        return true;
+    }
+    if (message.mData2 >= 0xb1 && message.mData2 <= 0xb3) {
+        SetFitMode(message.mData2 - 0xb1);
+        return true;
+    }
+    return false;
+}
+
+cITSWinProcCustomPaintingDialog* cTSWinProcCustomPaintingDialog::Create() {
+    cTSWinProcCustomPaintingDialog* p = new cTSWinProcCustomPaintingDialog();
+    return p ? static_cast<cITSWinProcCustomPaintingDialog*>(p) : 0;
 }

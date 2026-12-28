@@ -25908,7 +25908,11 @@
    "?DoWinProcMessage@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f886d",
    "?GetUIScriptID@cTSWinProcCustomPaintingDialog@@UAEIXZ": "a06f8915",
    "?OnOk@cTSWinProcCustomPaintingDialog@@UAE_NXZ": "a06f8ef4",
+   "?OnSelChange@cTSWinProcCustomPaintingDialog@@QAE_NXZ": "a06f8f1e",
    "?QueryInterface@cTSWinProcCustomPaintingDialog@@UAE_NIPAPAX@Z": "a06f8f74",
+   "?RefreshPictures@cTSWinProcCustomPaintingDialog@@QAE_NXZ": "a06f8f04",
+   "?SetFitMode@cTSWinProcCustomPaintingDialog@@QAE_NI@Z": "a06f8f31",
+   "?ShowHelp@cTSWinProcCustomPaintingDialog@@QAEXXZ": "a06f8edd",
    "?onAttach@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f929c",
    "?onCommand@cTSWinProcCustomPaintingDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f9385"
   },
