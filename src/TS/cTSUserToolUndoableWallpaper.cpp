@@ -7,7 +7,8 @@ struct cWallPattern {  // guess
     long mID;
 };
 struct cWallLocator {  // guess
-    long mData[7];
+    long mData[6];
+    cWallPattern mPattern;  // guess
     bool operator<(const cWallLocator& other) const;
 };
 struct cWallPatternChangeEntry {  // guess
@@ -101,6 +102,87 @@ public:
 };
 cTSGameStateController* GetGameStateController();  // guess
 
+class cITSApplicationView {  // guess
+public:
+    virtual void View000();
+    virtual void View001();
+    virtual void View002();
+    virtual void View003();
+    virtual void View004();
+    virtual void View005();
+    virtual void View006();
+    virtual void ApplyPattern(cWallPattern& pattern, const cWallLocator& wall, bool otherSide);  // guess
+    virtual void View008();
+    virtual void ApplyPattern2(const cWallPattern& pattern, const cWallLocator& wall);  // guess
+};
+class cITSApplication {  // guess
+public:
+    virtual void App000();
+    virtual void App001();
+    virtual void App002();
+    virtual void App003();
+    virtual void App004();
+    virtual void App005();
+    virtual void App006();
+    virtual void App007();
+    virtual void App008();
+    virtual void App009();
+    virtual void App010();
+    virtual void App011();
+    virtual void App012();
+    virtual void App013();
+    virtual void App014();
+    virtual void App015();
+    virtual void App016();
+    virtual void App017();
+    virtual void App018();
+    virtual void App019();
+    virtual void App020();
+    virtual void App021();
+    virtual void App022();
+    virtual void App023();
+    virtual void App024();
+    virtual void App025();
+    virtual void App026();
+    virtual void App027();
+    virtual void App028();
+    virtual void App029();
+    virtual void App030();
+    virtual void App031();
+    virtual void App032();
+    virtual void App033();
+    virtual cITSApplicationView* GetView();  // guess
+    virtual void App035();
+    virtual void App036();
+    virtual void App037();
+    virtual void App038();
+    virtual void App039();
+    virtual void App040();
+    virtual void App041();
+    virtual void App042();
+    virtual void App043();
+    virtual void App044();
+    virtual void App045();
+    virtual void App046();
+    virtual void App047();
+    virtual void App048();
+    virtual void App049();
+    virtual void App050();
+    virtual void App051();
+    virtual void App052();
+    virtual void App053();
+    virtual void App054();
+    virtual void App055();
+    virtual void App056();
+    virtual void App057();
+    virtual void App058();
+    virtual void App059();
+    virtual void App060();
+    virtual void App061();
+    virtual cITSApplicationView* GetView2();  // guess
+};
+cITSApplication* GetApplication();  // guess
+
 class cIGZMessage2 : public cIGZUnknown {
 };
 
@@ -172,6 +254,7 @@ public:
     void UndoChanges();  // guess
     void RedoChanges();  // guess
     void SwapPattern(const cWallLocator* locator);  // guess
+    void ApplyPattern(cWallPattern& pattern, const cWallLocator& wall, bool otherSide);  // guess
 
     typedef std::map<cWallLocator, cWallPatternChangeEntry> tChanges;  // guess
     tChanges mChanges;  // guess
@@ -225,4 +308,29 @@ void cTSUserToolUndoableWallpaper::RedoChanges() {
     for (tChanges::iterator it = mChanges.begin(); it != mChanges.end(); ++it) {
         SwapPattern(&it->first);
     }
+}
+
+void cTSUserToolUndoableWallpaper::ApplyPattern(cWallPattern& pattern, const cWallLocator& wall, bool otherSide) {
+    cTSWallWorld* world = GetGameStateController()->GetWallWorld();
+    if (mbCommitted) {
+        if (otherSide)
+            world->SetPatternBack(pattern, wall);
+        else
+            world->SetPatternFront(pattern, wall);
+    } else {
+        GetApplication()->GetView()->ApplyPattern(pattern, wall, otherSide);
+        if (!otherSide)
+            GetApplication()->GetView2()->ApplyPattern2(pattern, wall);
+    }
+}
+
+void cTSUserToolUndoableWallpaper::SwapPattern(const cWallLocator* locator) {
+    // The change entry sits right behind the locator key in the map node, so the game
+    // reaches it by stepping past the key. The game writes through the const key too.
+    cWallPatternChangeEntry* entry = (cWallPatternChangeEntry*)(locator + 1);
+    cWallPattern pattern = locator->mPattern;
+    cWallPattern old = entry->mPattern;
+    ApplyPattern(pattern, *locator, entry->mbOtherSide);
+    ((cWallLocator*)locator)->mPattern = old;
+    entry->mPattern = pattern;
 }
