@@ -223,6 +223,26 @@ public:
     T* mPtr;
 };
 
+// Hide is the third virtual after the cIGZUnknown base (vtable offset 0x14), as the
+// game's tail call shows.
+class cITSWinProcPopup : public cIGZUnknown {  // guess
+public:
+    virtual bool Create() = 0;                                       // guess
+    virtual bool Destroy() = 0;                                      // guess
+    virtual void Hide() = 0;                                         // guess
+    virtual void Show() = 0;                                         // guess
+    virtual bool IsVisible() = 0;                                    // guess
+    virtual void SetAnchorPoint(long x, long y, uint32 anchor) = 0;  // guess
+    virtual void SetSibling(cIGZWin* window) = 0;                    // guess
+    virtual void SetHoverArea(const void* area) = 0;                 // guess
+};
+
+// AsPopup is the first virtual after the cIGZUnknown base (vtable offset 0xc).
+class cITSWinProcMajorDescriptionPopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSWinProcPopup* AsPopup() = 0;  // guess
+};
+
 class cITSWinProcPanelJob : public cIGZUnknown {  // guess
 public:
     virtual void Job03();  // guess
@@ -248,23 +268,36 @@ public:
     virtual bool SetExpandedState(bool expanded);
     virtual bool SetTimeRemainingText(const cIGZString& text);
 
+    static cITSWinProcPanelJob* Create();  // guess
+    uint32 GetClassId();                   // guess
+
     void onSelectedPersonChanged();          // guess
     void onSelectedPersonJobInfoChanged();   // guess
     void UpdateSchoolInfo();                 // guess
     void ShowMajorDescriptionPopup();        // guess
     void HideMajorDescriptionPopup();        // guess
 
-    uint32 mUnknown1C[5];                  // guess
-    cWinPtr<cITSPerson> mPerson;           // guess
-    uint32 mUnknown34[17];                 // guess
-    cRZString mTimeText;                   // guess
-    bool mExpanded;                        // guess
-    uint32 mUnknown9C[5];                  // guess
+    uint32 mUnknown1C[5];                                 // guess
+    cWinPtr<cITSPerson> mPerson;                          // guess
+    uint32 mUnknown34[15];                                // guess
+    cITSWinProcMajorDescriptionPopup* mMajorDescription;  // guess
+    uint32 mBadgeGrid;                                    // guess
+    cRZString mTimeText;                                  // guess
+    bool mExpanded;                                       // guess
+    uint32 mUnknown9C[5];                                 // guess
 };
 
 cTSWinProcPanelJob::cTSWinProcPanelJob() {}  // guess
 
 cTSWinProcPanelJob::~cTSWinProcPanelJob() {}  // guess
+
+cITSWinProcPanelJob* cTSWinProcPanelJob::Create() {
+    return new cTSWinProcPanelJob;
+}
+
+uint32 cTSWinProcPanelJob::GetClassId() {
+    return 0x77e17d08;
+}
 
 bool cTSWinProcPanelJob::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -319,6 +352,10 @@ bool cTSWinProcPanelJob::SetTimeRemainingText(const cIGZString& text) {
 
 void cTSWinProcPanelJob::RefreshPanel() {
     onSelectedPersonChanged();
+}
+
+void cTSWinProcPanelJob::HideMajorDescriptionPopup() {
+    if (mMajorDescription) mMajorDescription->AsPopup()->Hide();
 }
 
 bool cTSWinProcPanelJob::DoMessage(cIGZMessage2* message) {
