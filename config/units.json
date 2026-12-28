@@ -8767,11 +8767,17 @@
   "functions": {
    "??$?0IUcGZMessage@@$0A@@?$pair@$$CBIUcGZMessage@@@std@@QAE@$$QAU?$pair@IUcGZMessage@@@1@@Z": "a06baef9",
    "??$?0U?$pair@IUcGZMessage@@@std@@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@1@$$QAU?$pair@IUcGZMessage@@@1@@Z": "a096ee83",
+   "??$_Buyheadnode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@SAPAU01@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@1@@Z": "a05dcf4d",
    "??$_Emplace@U?$pair@IUcGZMessage@@@std@@@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@IAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@_N@1@$$QAU?$pair@IUcGZMessage@@@1@@Z": "a096eed0",
+   "??$_Erase_head@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@1@@Z": "a05dd420",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@1@@Z": "a05dd471",
    "??$_Find@I@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@1@ABI@Z": "a0144c35",
    "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIUcGZMessage@@@std@@PAX@1@ABI@Z": "a0144d39",
    "??$emplace@U?$pair@IUcGZMessage@@@std@@@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@@std@@_N@1@$$QAU?$pair@IUcGZMessage@@@1@@Z": "a096ef62",
+   "??0?$map@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@@std@@QAE@XZ": "a085d451",
+   "??0cRZWinKeyAccelerator@@QAE@XZ": "a096ef85",
+   "??1cRZWinKeyAccelerator@@UAE@XZ": "a096efa6",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "??_GcRZWinKeyAccelerator@@UAEPAXI@Z": "a096efb6",
    "?FinalRelease@cRZWinKeyAccelerator@@QAEXXZ": "a096efd5",
@@ -11683,11 +11689,16 @@
    "??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0234079",
    "??$_Emplace@_K@?$list@_KV?$allocator@_K@std@@@std@@QAEPAU?$_List_node@_KPAX@1@QAU21@$$QA_K@Z": "a02340c1",
    "??$_Free_non_head@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@?$_List_node@_KPAX@std@@SAXAAV?$allocator@U?$_List_node@_KPAX@std@@@1@PAU01@@Z": "a0218351",
+   "??0?$list@_KV?$allocator@_K@std@@@std@@QAE@XZ": "a0234122",
+   "??0cTSAudioSoundPlaylist@@QAE@XZ": "a023413f",
    "??1cTSAudioSoundPlaylist@@UAE@XZ": "a02341a8",
    "??_GcTSAudioSoundPlaylist@@UAEPAXI@Z": "a02341c8",
    "?Add@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02341e7",
    "?ClearFlags@cTSAudioSoundPlaylist@@UAEXI@Z": "a023420e",
+   "?Create@cTSAudioSoundPlaylist@@SAPAVcITSAudioSoundPlaylist@@XZ": "a023421a",
    "?GetNext@cTSAudioSoundPlaylist@@UAE_KXZ": "a023425d",
+   "?Init@cTSAudioSoundPlaylist@@UAE_NXZ": "a02342a0",
+   "?Playlist13@cTSAudioSoundPlaylist@@UAEIXZ": "a0234257",
    "?QueryInterface@cTSAudioSoundPlaylist@@UAE_NIPAPAX@Z": "a02342c6",
    "?Remove@cTSAudioSoundPlaylist@@UAE_NII@Z": "a02343b8",
    "?RemoveAll@cTSAudioSoundPlaylist@@UAE_NXZ": "a02343ff",
@@ -11699,7 +11710,9 @@
    "?erase@?$list@_KV?$allocator@_K@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@_K@std@@@std@@@2@@Z": "a0234441"
   },
   "locals": {
-   "__ehhandler$??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0d202a6"
+   "__ehhandler$??$?0_K@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@_KPAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@_KPAX@std@@@1@$$QA_K@Z": "a0d202a6",
+   "__ehhandler$??0cTSAudioSoundPlaylist@@QAE@XZ": "a0d221a7",
+   "__ehhandler$?Create@cTSAudioSoundPlaylist@@SAPAVcITSAudioSoundPlaylist@@XZ": "a0d221c5"
   },
   "profile": "cpp_size"
  },
@@ -23273,7 +23286,8 @@
  "src/TSUI/cTSWinProcCustomerGrid.cpp": {
   "category": "game",
   "functions": {
-   "?DoMessage@cTSWinProcCustomerGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f230f"
+   "?DoMessage@cTSWinProcCustomerGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f230f",
+   "?HideCustomerPopup@cTSWinProcCustomerGrid@@QAEXXZ": "a06f2904"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -23379,6 +23393,18 @@
    "?onAttach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4862",
    "?onCommand@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4c17",
    "?onDetach@cTSWinProcEmployeePanel@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06f4df7"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcEmployeePanel_SetSelection.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSelected@cTSWinProcEmployeePanel@@QAEPAVcIGZCatalogResource@@XZ": "a06f27b2",
+   "?SetEmployees@cTSWinProcEmployeePanel@@QAEXABV?$vector@FV?$allocator@F@std@@@std@@@Z": "a06f3e2f",
+   "?SetSelection@cTSWinProcEmployeePanel@@QAEXI@Z": "a06f2c0a",
+   "?Update@cTSWinProcEmployeePanel@@QAEXXZ": "a06f3f9f",
+   "?UpdateSkills@cTSWinProcEmployeePanel@@QAEXXZ": "a06f41a5"
   },
   "locals": {},
   "profile": "cpp_size"
