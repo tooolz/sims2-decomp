@@ -208,6 +208,8 @@ public:
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void SetPaused(bool paused);  // guess
+    virtual void Unknown05();  // guess
+    virtual void Unknown06();  // guess
 };
 
 class cIGZMessage2;
@@ -471,6 +473,7 @@ public:
     void ProcessDeferredEffects();  // guess
     void ActivateEffect(cTSVisualEffect* effect, int a, int b);  // guess
     void NotifyActiveEffects();  // guess
+    void Reload();  // guess
 
     uint32 mRefCount;                        // 0x80
     int mState;                              // 0x84
@@ -652,6 +655,10 @@ bool cTSEffectsManager::QueryInterface(uint32 id, void** out) {
     return false;
 }
 
+uint32 cTSEffectsManager::AddRef() {
+    return ++mRefCount;
+}
+
 uint32 cTSEffectsManager::Release() {
     if (mRefCount > 1) return --mRefCount;
     delete this;
@@ -742,6 +749,18 @@ cTSVisualEffect* cTSEffectsManager::AcquireEffect() {  // guess
     cAutoPtr<cTSVisualEffect> effect(raw);
     mEffects.push_back(effect);
     return effect;
+}
+
+void cTSEffectsManager::Reload() {  // guess
+    if (mUnknownAA4 && mUnknownAA4->Unknown10()) {
+        ShutdownCollection();
+        UpdateEffectMessage();
+        CollectionUnknown04();
+        mUnknownA59 = true;
+        UpdateParticleDensity();
+        mUnknownA59 = false;
+        mParser->Unknown06();
+    }
 }
 
 void cTSEffectsManager::NotifyActiveEffects() {  // guess

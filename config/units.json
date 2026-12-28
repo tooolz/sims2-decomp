@@ -13583,6 +13583,14 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsManager_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?UpdateParticleDensity@cTSEffectsManager@@QAEXXZ": "a0bcb210"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsMaps.cpp": {
   "category": "game",
   "functions": {

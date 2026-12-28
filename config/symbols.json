@@ -7390,6 +7390,7 @@
  "?Process@cRZClipboardHelper@@QAEXPAVcIGZString@@@Z": "a0c6e80f",
  "?Process@cTSWantSimulator@@QAEXHH@Z": "a04880b0",
  "?ProcessAction@cTSWinProcNeighborhoodMainMenu@@QAEXH@Z": "a0767c5c",
+ "?ProcessDeferredEffects@cTSEffectsManager@@QAEXXZ": "a0bc59d0",
  "?ProcessSegmentMap@cTSPersistSystem@@QAEXABUcGZPersistResourceKey@@@Z": "a01ea4f0",
  "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d",
  "?PushParent@cGZUIScriptService@@QAEXXZ": "a085b7f1",
