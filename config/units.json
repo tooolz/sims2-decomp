@@ -21264,6 +21264,7 @@
  "src/TSUI/TSUIUtils.cpp": {
   "category": "game",
   "functions": {
+   "?CheckOwnerTree@@YA_NPAVcITSCatalogOwner@@@Z": "a0743745",
    "?GetUIResource@@YA_NIIPAPAXI@Z": "a0743877"
   },
   "locals": {
