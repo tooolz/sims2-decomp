@@ -17552,6 +17552,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductQueryInterface.cpp": {
+  "category": "game",
+  "functions": {
+   "?QueryInterface@cTSProduct@@UAE_NIPAPAX@Z": "a0c1f04c"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSProductRoofCommands.cpp": {
   "category": "game",
   "functions": {

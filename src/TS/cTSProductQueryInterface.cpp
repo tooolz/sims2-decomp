@@ -65,13 +65,13 @@ bool cTSProduct::QueryInterface(uint32 id, void** out) {
         case 1:
             // guess: id 1 is the IID of the root interface
             *out = static_cast<cIGZUnknown*>(this);
-            break;
+            AddRef();
+            return true;
         case 0x5adba5e3:
             *out = static_cast<cITSProduct*>(this);
-            break;
+            AddRef();
+            return true;
         default:
             return false;
     }
-    AddRef();
-    return true;
 }
