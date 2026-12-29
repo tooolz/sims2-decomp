@@ -104,6 +104,7 @@ class cIGZWinProc : public cIGZUnknown {};  // guess
 
 class cRZWinProc4 : public cIGZWinProc {  // guess
 public:
+    cRZWinProc4();  // defined elsewhere; the constructor calls it
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -140,6 +141,7 @@ public:
 
 class cTSWinProcMaterialThumbnail : public cRZWinProc4, public cITSWinProcMaterialThumbnail {
 public:
+    cITSWinProcMaterialThumbnail& AsBase() { return *this; }  // guess
     cTSWinProcMaterialThumbnail();
     virtual ~cTSWinProcMaterialThumbnail() throw();
     virtual bool QueryInterface(uint32 id, void** out);    virtual uint32 AddRef();
@@ -160,7 +162,11 @@ public:
     uint32 mIndex;                                  // guess
 };
 
-cTSWinProcMaterialThumbnail::cTSWinProcMaterialThumbnail() {}  // guess
+// The member pointer constructors can throw (AddRef), so the game's compiler
+// wraps the constructor in an EH frame; with null arguments the AddRef calls
+// fold away, leaving only the zeroing stores. mIndex is left uninitialized.
+cTSWinProcMaterialThumbnail::cTSWinProcMaterialThumbnail()
+    : mSelector(0), mEntry(0), mWindow(0), mOwner(0) {}  // guess
 
 cTSWinProcMaterialThumbnail::~cTSWinProcMaterialThumbnail() throw() {}
 
@@ -208,4 +214,13 @@ bool cTSWinProcMaterialThumbnail::onCommand(cIGZWin* window, const cGZMessage& m
 
 void cTSWinProcMaterialThumbnail::SetSelected(bool selected) {
     SetButtonEnabled(mWindow, 1, selected);
+}
+
+// Button-click handler called from onCommand for message 0x287259f6.
+bool cTSWinProcMaterialThumbnail::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
+    if (message.mData2 != 1) return true;  // The game doesn't check this either.
+    // The game calls SetSelected through the interface subobject's vtable.
+    AsBase().SetSelected(true);
+    if (mWindow) SendNotification(mWindow->GetParent(), 3, 0xc58bb8c, mIndex, 0);
+    return true;
 }
