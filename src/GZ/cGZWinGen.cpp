@@ -424,6 +424,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cGZWin : public cIGZWin {
 public:
+    virtual ~cGZWin();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
