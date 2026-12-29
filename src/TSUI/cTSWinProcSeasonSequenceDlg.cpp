@@ -34,12 +34,12 @@ public:
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    virtual void Win03();
+    virtual cIGZWin* Win03();  // guess: the season window of the slice
     virtual void Win04();
     virtual void Win05();
     virtual void Win06();
     virtual void Win07();
-    virtual void Win08();
+    virtual bool Win08();  // guess: whether the slice is open
     virtual void Win09();
     virtual void Win10();
     virtual void Win11();
@@ -109,7 +109,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 Win78();  // guess: the season of the slice window
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -461,4 +461,14 @@ bool cTSSeasonButtons::Select(uint32 season) {
     uint32 selected = 0;
     if (!GetSeason(season, &selected)) return false;
     return SetSelected(selected);
+}
+
+bool cTSSeasonButtons::SetSelected(uint32 season) {
+    uint32 count = mButtons.size();
+    for (uint32 i = 0; i < count; i++) {
+        uint32 buttonSeason = mButtons[i]->Win03()->Win78();
+        mButtons[i]->Win03()->SetVisible(buttonSeason == season);
+    }
+    if (IsOpen()) SetOpen(true);  // guess: the game reopens the open slice as well
+    return true;
 }

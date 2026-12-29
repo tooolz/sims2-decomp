@@ -7263,6 +7263,7 @@
  "?IsNormalPositiveX@@YA_NABUcVector3@@@Z": "a07a7c10",
  "?IsNormalPositiveY@@YA_NABUcVector3@@@Z": "a07a7c30",
  "?IsOnTop@cGZWin@@QAE_NXZ": "a0930f07",
+ "?IsOpen@cTSSeasonButtons@@QAE_NXZ": "a07dc7a7",
  "?IsOptionSet@appinit@@YA_NI@Z": "a0b394b0",
  "?IsPaused@cGZSndEa@@QAE_NXZ": "a0b14379",
  "?IsPaused@cTSUserToolBase@@QAE_NXZ": "a02279f0",

@@ -28094,6 +28094,7 @@
    "?Select@cTSSeasonButtons@@QAE_NI@Z": "a07dc8f5",
    "?SetPopoutVisible@cTSWinProcSeasonSequenceUIDialog@@QAE_NH_N@Z": "a07d84a4",
    "?SetQuadrantSeason@cTSWinProcSeasonSequenceUIDialog@@QAE_NHI@Z": "a07d84cd",
+   "?SetSelected@cTSSeasonButtons@@QAE_NI@Z": "a07dc821",
    "?Show@cTSWinProcSeasonSequenceUIDialog@@UAEX_N0@Z": "a07d84fc",
    "?onDetach@cTSWinProcSeasonSequenceUIDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07d8687"
   },
