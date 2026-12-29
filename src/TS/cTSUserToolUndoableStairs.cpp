@@ -100,7 +100,18 @@ public:
     virtual void AdjustFunds(long amount);  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
-    int mUnknown08[19];  // guess
+    uint32 mRefCount;  // 0x08
+    int mRegistration;  // 0x0c
+    int mUnknown10;  // 0x10
+    bool mbListening;  // 0x14
+    long mState;  // 0x18
+    void* mWorld;  // 0x1c
+    bool mbNoCharge;  // 0x20
+    std::vector<cRefHolder<cITSUserToolUndoable> > mPreOperations;  // 0x24
+    std::vector<cRefHolder<cITSUserToolUndoable> > mAbsolutePostOperations;  // 0x30
+    std::vector<cRefHolder<cITSUserToolUndoable> > mPostOperations;  // 0x3c
+    float mCost;  // 0x48
+    int mUnknown4c[2];  // 0x4c
 };
 
 
@@ -184,6 +195,9 @@ public:
     void CreateObjectGroup();  // guess
     void UpdateObjects();      // guess
     void AddOperation(cITSUserToolUndoable* operation);  // guess
+    static uint32 ClassId();  // guess
+    void Reverse();            // guess
+    virtual long UndoSelf();   // guess
 
     typedef std::vector<cRefHolder<cTSUserToolUndoableObject> > tSteps;  // guess
 
@@ -244,5 +258,26 @@ bool cTSUserToolUndoableModularStairs::AddObject(uint32 guid, const cTSLocation&
 
 cITSObject* cTSUserToolUndoableModularStairs::LinkedObject(uint32 index) {
     if (index < mAdded.size()) return mAdded[index]->GetObject();
+    return 0;
+}
+
+void cTSUserToolUndoableModularStairs::AddOperation(cITSUserToolUndoable* operation) {
+    cRefHolder<cITSUserToolUndoable> ref(operation);
+    mPreOperations.push_back(ref);
+}
+
+uint32 cTSUserToolUndoableModularStairs::ClassId() {
+    return 0x4c0fe406;
+}
+
+void cTSUserToolUndoableModularStairs::Reverse() {
+    if (mMode == 1)
+        mMode = 2;
+    else if (mMode == 2)
+        mMode = 1;
+}
+
+long cTSUserToolUndoableModularStairs::UndoSelf() {
+    Reverse();
     return 0;
 }
