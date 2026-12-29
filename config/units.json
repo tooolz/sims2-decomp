@@ -7508,14 +7508,32 @@
  "src/GZ/cRZCOMDllDirector.cpp": {
   "category": "game",
   "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Copy_memmove@PAPAVcIGZCOMDirector@@PAPAV1@@std@@YAPAPAVcIGZCOMDirector@@PAPAV1@00@Z": "a0141611",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Emplace_one_at_back@ABQAVcIGZCOMDirector@@@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@AAEAAPAVcIGZCOMDirector@@ABQAV2@@Z": "a014174b",
+   "??$_Emplace_reallocate@ABQAVcIGZCOMDirector@@@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@AAEPAPAVcIGZCOMDirector@@QAPAV2@ABQAV2@@Z": "a0141777",
+   "??$_Uninitialized_move@PAPAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@YAPAPAVcIGZCOMDirector@@QAPAV1@0PAPAV1@AAV?$allocator@PAVcIGZCOMDirector@@@0@@Z": "a0141ad1",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?AddDirector@cGZCOM@@QAEXPAVcIGZCOMDirector@@@Z": "a01ae0da",
    "?CanUnloadNow@cRZCOMDllDirector@@UAE_NXZ": "a01ae11d",
    "?EnumClassObjects@cRZCOMDllDirector@@UAEXP6A_NIIPAX@Z0@Z": "a01ae148",
    "?GetCOM@@YAPAVcIGZCOM@@XZ": "a01ae18d",
    "?GetClassObject@cRZCOMDllDirector@@UAE_NIIPAPAX@Z": "a01ae199",
    "?InitializeCOM@cRZCOMDllDirector@@UAE_NPAVcIGZCOM@@ABVcIGZString@@@Z": "a01ae24d",
-   "?QueryInterface@cRZCOMDllDirector@@UAE_NIPAPAX@Z": "a01ae298"
+   "?QueryInterface@cRZCOMDllDirector@@UAE_NIPAPAX@Z": "a01ae298",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@ABEII@Z": "a014396a",
+   "?_Change_array@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@AAEXQAPAVcIGZCOMDirector@@II@Z": "a01439be",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlength@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@CAXXZ": "a01443b0",
+   "?allocate@?$allocator@PAVcIGZCOMDirector@@@std@@QAEPAPAVcIGZCOMDirector@@I@Z": "a01443c6",
+   "?deallocate@?$allocator@PAVcIGZCOMDirector@@@std@@QAEXQAPAVcIGZCOMDirector@@I@Z": "a01444cd"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Emplace_reallocate@ABQAVcIGZCOMDirector@@@?$vector@PAVcIGZCOMDirector@@V?$allocator@PAVcIGZCOMDirector@@@std@@@std@@AAEPAPAVcIGZCOMDirector@@QAPAV2@ABQAV2@@Z": "a0d18a39"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cRZCallbackSystemService.cpp": {

@@ -139,7 +139,17 @@ bool cRZCOMDllDirector::CanUnloadNow() {
 }
 
 class cGZCOM : public cRZCOMDllDirector {  // guess
+public:
+    void AddDirector(cIGZCOMDirector* director);
 };
+
+void cGZCOM::AddDirector(cIGZCOMDirector* director) {
+    director->InitializeCOM(GetCOM(), mLibraryPath);
+    cRZCOMDllDirector* dllDirector = static_cast<cRZCOMDllDirector*>(director);
+    for (std::vector<cIGZCOMDirector*>::iterator it = dllDirector->mDirectors.begin(); it != dllDirector->mDirectors.end(); ++it)
+        AddDirector(*it);
+    mDirectors.push_back(director);
+}
 
 cGZCOM* GZCOM();  // guess
 
