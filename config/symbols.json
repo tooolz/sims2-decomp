@@ -6519,6 +6519,7 @@
  "?FindNode@cGZWinTreeView@@QAEPAUGZWinTreeView_TreeNode@@J@Z": "a093d6eb",
  "?FindObject@@YAPAVcITSObject@@H@Z": "a03abe70",
  "?FindObjectInCollection@cTSUICollectionsSupport@@QAEHPAVcITSBinInfo@@ABUcGZPersistResourceKey@@@Z": "a07210b4",
+ "?FindOpen@cTSSeasonButtons@@QAE_NPAI@Z": "a07dc66b",
  "?FindPartitionContainingNode@cTSAudioAmbienceSceneCache@@QAEPAVcITSAudioAmbienceScenePartition@@PAVcITSAudioAmbienceSceneNode@@@Z": "a023ecce",
  "?FindPartitionContainingPosition@cTSAudioAmbienceSceneCache@@QAEPAVcITSAudioAmbienceScenePartition@@ABUVector3@@@Z": "a023edc5",
  "?FindPathWithPlanner@cTSRoute@@QAEDPBVcITSObject@@PAPAVcIPath@@PAPAVcIPathObstacleInfo@@@Z": "a04e3450",

@@ -34,7 +34,7 @@ public:
 
 class cIGZWin : public cIGZUnknown {  // guess
 public:
-    virtual void Win03();
+    virtual cIGZWin* Win03();  // guess
     virtual void Win04();
     virtual void Win05();
     virtual void Win06();
@@ -109,13 +109,16 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 Win78();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
     virtual void Win83();
     virtual void SetVisible(bool visible);  // guess
+    virtual void Win84();    // guess
+    virtual void Win85();    // guess
+    virtual bool Win86();    // guess
 };
 
 class cITSNeighborhoodInfo : public cIGZUnknown {  // guess
@@ -251,6 +254,7 @@ public:
     void Init(cIGZWin* window, uint32 first, uint32 last, uint32 selected);  // guess
     void Clear();                  // guess
     bool IsOpen();                 // guess
+    bool FindOpen(uint32* open);   // guess
     bool SetOpen(bool open);       // guess
     bool Select(uint32 season);    // guess
     int GetSelected();             // guess
@@ -461,4 +465,28 @@ bool cTSSeasonButtons::Select(uint32 season) {
     uint32 selected = 0;
     if (!GetSeason(season, &selected)) return false;
     return SetSelected(selected);
+}
+
+bool cTSSeasonButtons::FindOpen(uint32* open) {  // guess
+    for (uint32 i = 0; i < (uint32)mButtons.size(); i++) {
+        if (mButtons[i]->Win03()->Win86()) {
+            *open = mButtons[i]->Win03()->Win78();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cTSSeasonButtons::SetOpen(bool open) {
+    uint32 found = 0;
+    if (!FindOpen(&found)) return false;
+    uint32 count = (uint32)mButtons.size();
+    for (uint32 i = 0; i < count; i++) {
+        if (mButtons[i]->Win03()->Win78() == found && open) {
+            mButtons[i]->Win06();
+        } else {
+            mButtons[i]->Win07();
+        }
+    }
+    return true;
 }
