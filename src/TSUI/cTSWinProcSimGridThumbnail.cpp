@@ -191,6 +191,7 @@ public:
 
 class cTSWinProcGridThumbnail : public cRZWinProc4 {  // guess
 public:
+    cTSWinProcGridThumbnail();  // out-of-line so the derived ctor emits a call
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
@@ -215,7 +216,7 @@ public:
     uint32 mNeighborID;         // guess
 };
 
-cTSWinProcSimGridThumbnail::cTSWinProcSimGridThumbnail() {}  // guess
+cTSWinProcSimGridThumbnail::cTSWinProcSimGridThumbnail() : mNeighborID(0) {}  // guess
 
 void cTSWinProcSimGridThumbnail::AddIcon(uint32 id) {
     cWinPtr<cIGZWinBMP> icon;
