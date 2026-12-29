@@ -19,7 +19,19 @@ public:
     ~cWinPtr() {
         if (mPtr) mPtr->Release();
     }
-    cWinPtr& operator=(T* other);
+    cWinPtr& operator=(T* other) {
+        if (other != mPtr) {
+            T* old = mPtr;
+            if (other) other->AddRef();
+            mPtr = other;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    cWinPtr& operator=(const cWinPtr& other) {
+        if (&other != this) *this = other.mPtr;
+        return *this;
+    }
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -197,11 +209,18 @@ public:
     void AddIcon(uint32 id);  // guess
 
     cWinPtr<cIGZBuffer> mMask;  // guess
-    std::map<uint32, cRZAutoRefCount<cIGZUnknown> > mIcons;  // guess
+    std::map<uint32, cWinPtr<cIGZWinBMP> > mIcons;  // guess
     uint32 mNeighborID;         // guess
 };
 
 cTSWinProcSimGridThumbnail::cTSWinProcSimGridThumbnail() {}  // guess
+
+void cTSWinProcSimGridThumbnail::AddIcon(uint32 id) {
+    cWinPtr<cIGZWinBMP> icon;
+    if (mWindow->GetChildAsRecursive(id, 0x22ba0121, icon.AsPPVoid())) {
+        mIcons[id] = icon;
+    }
+}
 
 cTSWinProcSimGridThumbnail::~cTSWinProcSimGridThumbnail() {}
 
