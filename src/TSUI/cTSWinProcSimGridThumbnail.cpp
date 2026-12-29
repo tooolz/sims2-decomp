@@ -207,6 +207,8 @@ public:
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     void AddIcon(uint32 id);  // guess
+    void SetNeighbor(uint32 id, bool refresh);  // guess
+    void Refresh();  // guess
 
     cWinPtr<cIGZBuffer> mMask;  // guess
     std::map<uint32, cWinPtr<cIGZWinBMP> > mIcons;  // guess
@@ -221,6 +223,13 @@ void cTSWinProcSimGridThumbnail::AddIcon(uint32 id) {
         mIcons[id] = icon;
     }
 }
+
+void cTSWinProcSimGridThumbnail::SetNeighbor(uint32 id, bool refresh) {
+    mNeighborID = id;
+    if (refresh) Refresh();
+}
+
+void cTSWinProcSimGridThumbnail::Refresh() {}  // guess: body not yet reconstructed
 
 cTSWinProcSimGridThumbnail::~cTSWinProcSimGridThumbnail() {}
 
