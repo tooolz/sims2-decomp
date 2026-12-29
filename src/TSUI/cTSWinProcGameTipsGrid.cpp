@@ -234,6 +234,8 @@ public:
     virtual void Refresh();                                             // guess
 
     void SetStyle(uint32 flag, bool value);                             // guess
+    bool Attach(cIGZWin* window, uint32 flags);                         // guess
+    int GetSelectedIndex();                                              // guess
     void UpdateSelection();                                             // guess
     void SelectIndex(int index, bool select, bool keep, bool notify);   // guess
 
@@ -274,7 +276,10 @@ public:
     T* mPtr;
 };
 
-class cTSWinProcGrid2 : public cTSWinProcGrid {};
+class cTSWinProcGrid2 : public cTSWinProcGrid {
+public:
+    cTSWinProcGrid2();  // guess
+};
 
 class cITSGameTip : public cIGZUnknown {  // guess
 public:
@@ -300,7 +305,7 @@ public:
 
 class cTSWinProcGameTipsGrid : public cTSWinProcGrid2 {
 public:
-    cTSWinProcGameTipsGrid();
+    cTSWinProcGameTipsGrid(cIGZWin* window);
     virtual ~cTSWinProcGameTipsGrid();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool SetThumbnailItem(cThumbnailItem& item, uint32 index);
@@ -308,11 +313,17 @@ public:
     virtual bool ContainsItem(uint32 id);
     virtual void Refresh();
     virtual cTSWinProcGameTipThumbnail* CreateThumbnail();  // guess
+    void* GetSelectedTip();                                  // guess
+    void SetTips(void* tips, bool update);                   // guess
 
     const cTSGameTipList* mGameTips;  // guess
 };
 
-cTSWinProcGameTipsGrid::cTSWinProcGameTipsGrid() {}  // guess
+cTSWinProcGameTipsGrid::cTSWinProcGameTipsGrid(cIGZWin* window) {
+    mGameTips = 0;
+    SetStyle(4, true);
+    if (window) Attach(window, 0);
+}
 
 cTSWinProcGameTipsGrid::~cTSWinProcGameTipsGrid() {}
 
@@ -356,4 +367,20 @@ cTSWinProcGameTipThumbnail* cTSWinProcGameTipsGrid::CreateThumbnail() {
 void cTSWinProcGameTipsGrid::Refresh() {
     cTSWinProcGrid::Refresh();
     if (!mSelectedCount && GetItemCount()) SelectIndex(mGameTips->at(0)->GetID(), true, false, true);
+}
+
+void* cTSWinProcGameTipsGrid::GetSelectedTip() {
+    cITSGameTip* tip = 0;
+    int index = GetSelectedIndex();
+    if (index != -1) {
+        tip = mGameTips->at(index);
+        if (tip) tip->AddRef();
+        if (tip) tip->Release();
+    }
+    return tip;
+}
+
+void cTSWinProcGameTipsGrid::SetTips(void* tips, bool update) {
+    mGameTips = static_cast<const cTSGameTipList*>(tips);
+    if (update) static_cast<cITSWinProcGrid*>(this)->Refresh();
 }

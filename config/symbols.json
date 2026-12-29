@@ -5988,6 +5988,7 @@
  "?Attach@cNeighborhoodMember@@QAEXPAVcIGZMessageTarget2@@H@Z": "a01c0458",
  "?Attach@cTSMessageRegistration@@QAEXPAVcIGZMessageTarget2@@H@Z": "a01c0458",
  "?Attach@cTSWinProcGrid@@QAEXPAVcIGZWin@@I@Z": "a074705f",
+ "?Attach@cTSWinProcGrid@@QAE_NPAVcIGZWin@@I@Z": "a074705f",
  "?Attach@cTSWinProcJudgingGrid@@QAEXPAVcIGZWin@@I@Z": "a074705f",
  "?Attach@cTSWinProcSelectGrid@@QAEXPAVcIGZWin@@I@Z": "a074705f",
  "?Attach@cTerrainMessageRegistration@@QAEXPAVcIGZMessageTarget2@@H@Z": "a01c0458",

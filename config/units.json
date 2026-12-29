@@ -24934,6 +24934,7 @@
  "src/TSUI/cTSWinProcGameTipsGrid.cpp": {
   "category": "game",
   "functions": {
+   "??0cTSWinProcGameTipsGrid@@QAE@PAVcIGZWin@@@Z": "a077bf7a",
    "??1cTSWinProcGameTipsGrid@@UAE@XZ": "a077c021",
    "??_GcTSWinProcGameTipsGrid@@UAEPAXI@Z": "a077c059",
    "?ContainsItem@cTSWinProcGameTipsGrid@@UAE_NI@Z": "a077c07b",
@@ -24946,6 +24947,7 @@
    "?at@?$vector@PAVcITSGameTip@@V?$allocator@PAVcITSGameTip@@@std@@@std@@QBEABQAVcITSGameTip@@I@Z": "a060d971"
   },
   "locals": {
+   "__ehhandler$??0cTSWinProcGameTipsGrid@@QAE@PAVcIGZWin@@@Z": "a0d4ecf8",
    "__ehhandler$?CreateThumbnail@cTSWinProcGameTipsGrid@@UAEPAVcTSWinProcGameTipThumbnail@@XZ": "a0d662c8",
    "__ehhandler$?SetThumbnailItem@cTSWinProcGameTipsGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2005d"
   },
