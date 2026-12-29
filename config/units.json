@@ -28257,7 +28257,10 @@
  "src/TSUI/cTSWinProcSelectGrid.cpp": {
   "category": "game",
   "functions": {
-   "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a"
+   "??$__std_find_trivial@FF@std@@YAPAFQAF0F@Z": "a0288c80",
+   "?RemoveSelected@cTSWinProcSelectGrid@@QAEX_N@Z": "a07c8262",
+   "?Restore@cTSWinProcSelectGrid@@QAEXH_N@Z": "a07c810a",
+   "?erase@?$vector@FV?$allocator@F@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@F@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@F@std@@@std@@@2@@Z": "a07c8475"
   },
   "locals": {},
   "profile": "cpp_size"
