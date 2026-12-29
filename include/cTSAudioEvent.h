@@ -179,9 +179,10 @@ public:
     virtual bool FirstKeyAndValue(uint32* key, const void** value);
     virtual bool NextKeyAndValue(uint32* key, const void** value);
     virtual bool RemoveValue(const uint32& key);
-    ~cGZPropertySetT();  // guess: the game's cTSAudioEvent destructor reaches the
-                         // property-set cleanup; a user-declared destructor makes
-                         // the base non-trivial so the ctor carries an EH frame.
+    ~cGZPropertySetT();  // guess: a user-declared (non-virtual) destructor makes
+                         // this base non-trivial so the cTSAudioEvent ctor carries
+                         // an EH frame; the game's cTSAudioEvent dtor calls the
+                         // out-of-line cGZPropertySetT dtor at 0xa01bed39.
     virtual void SetUnknown14();
     bool GetValue(const uint32& key, ITSProperty& value);
     bool HasValue(const uint32& key);
@@ -247,8 +248,7 @@ public:
     int mUnknown24;
     uint32 mUnknown28;
     uint32 mUnknown2c;
-    // cTSAudioEvent_b.cpp's matched UnknownE31/UnknownE33 access mSelection.mPtr
-    // and assign through mSelection, so the member is a cRefHolder, not a plain
-    // pointer.
-    cRefHolder<cTSObjectSelection> mSelection;  // guess
+    // The game's ctor sets mSelection to 0 with no EH phase variable, so it is a
+    // plain pointer; ~cTSAudioEvent releases it manually.
+    cTSObjectSelection* mSelection;  // guess
 };
