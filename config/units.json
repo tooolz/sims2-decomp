@@ -23410,9 +23410,13 @@
  "src/TSUI/cTSWinProcBaseUIDialog.cpp": {
   "category": "game",
   "functions": {
-   "??_GcTSWinProcBaseUIDialog@@UAEPAXI@Z": "a07baa3d"
+   "??_GcTSWinProcBaseUIDialog@@UAEPAXI@Z": "a07baa3d",
+   "?Display@cTSWinProcBaseUIDialog@@QAEJI@Z": "a07baa5c",
+   "?Load@cTSWinProcBaseUIDialog@@QAE_NXZ": "a07baac4"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?Load@cTSWinProcBaseUIDialog@@QAE_NXZ": "a0d1f6bd"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcBlogBinThumb.cpp": {
