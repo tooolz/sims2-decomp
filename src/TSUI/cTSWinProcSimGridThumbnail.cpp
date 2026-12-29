@@ -229,7 +229,9 @@ void cTSWinProcSimGridThumbnail::SetNeighbor(uint32 id, bool refresh) {
     if (refresh) Refresh();
 }
 
-void cTSWinProcSimGridThumbnail::Refresh() {}  // guess: body not yet reconstructed
+void cTSWinProcSimGridThumbnail::Refresh() {  // guess: body not yet reconstructed
+    if (mWindow) mWindow->Invalidate();
+}
 
 cTSWinProcSimGridThumbnail::~cTSWinProcSimGridThumbnail() {}
 
