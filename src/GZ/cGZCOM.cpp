@@ -124,6 +124,24 @@ struct cClassEntry {  // guess
     cGZCOMLibrary* mpLibrary;
 };
 
+// Helper value types used by GetGuidTime. The real game builds these from the current local time and a
+// fixed epoch date; they are only declared here so GetGuidTime can call them (definitions live elsewhere).
+class cGZDate {  // guess
+public:
+    cGZDate(uint32 month, uint32 day, uint32 year);  // guess
+    cGZDate();                                        // guess
+    uint32 mUnknown;                                  // guess
+    uint32 mSerial;                                  // guess
+};
+
+class cGZTimeValue {  // guess
+public:
+    cGZTimeValue();  // guess
+    uint32 GetHour();    // guess
+    uint32 GetMinute();  // guess
+    uint32 mValue;       // guess
+};
+
 class cGZCOM : public cIGZCOM, public cRZThreadSafeObject, public cRZSystemService {
 public:
     typedef std::map<uint32, cClassEntry> tClassMap;
@@ -253,6 +271,16 @@ bool cGZCOM::CreateGuids(uint32* guids, uint32 count) {
     }
     mLock.Unlock();
     return true;
+}
+
+// guess: local seconds elapsed since the GUID epoch of 2 Feb 1997.
+uint32 cGZCOM::GetGuidTime() {
+    cGZDate epoch(2, 2, 1997);  // guess: the GUID epoch date
+    cGZDate today;              // guess: the current date
+    cGZTimeValue now;           // guess: the current time of day
+    uint32 days = today.mSerial - epoch.mSerial;
+    uint32 minutes = (days * 24 + now.GetHour()) * 60 + now.GetMinute();
+    return now.mValue % 60 + minutes * 60;
 }
 
 bool cGZCOM::RealInit() {

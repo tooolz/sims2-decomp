@@ -545,6 +545,7 @@
    "?EnumerateLibraries@cGZCOM@@UAEXP6A_NPAVcIGZCOMLibrary@@PAX@Z1@Z": "a01454e7",
    "?FreeUnusedLibraries@cGZCOM@@UAEXXZ": "a01455a6",
    "?GetClassObject@cGZCOM@@UAE_NIIPAPAX@Z": "a0145702",
+   "?GetGuidTime@cGZCOM@@SAIXZ": "a0145774",
    "?QueryInterface@cGZCOM@@UAE_NIPAPAX@Z": "a0145b14",
    "?RealInit@cGZCOM@@UAE_NXZ": "a0145b7e",
    "?RealShutdown@cGZCOM@@UAEXXZ": "a0145be4",
