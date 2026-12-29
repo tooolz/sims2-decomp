@@ -2,7 +2,8 @@
 #include "cRZString.h"
 #include <intrin.h>
 
-class cTSObjectSelection;
+class cTSObjectSelection : public cIGZUnknown {  // guess
+};
 
 class cTSAudioEventPool {  // guess
 public:
@@ -14,6 +15,9 @@ class cRefHolder {  // guess
 public:
     cRefHolder() : mPtr(0) {}
     cRefHolder& operator=(T* other);  // guess
+    ~cRefHolder() {  // guess
+        if (mPtr) mPtr->Release();
+    }
     T* mPtr;
 };
 
@@ -235,6 +239,7 @@ public:
     virtual void SetExtra(cIGZUnknown* extra);
 
     cTSAudioEvent();
+    cTSAudioEvent(uint32 id);
     virtual ~cTSAudioEvent();
     static void* operator new(size_t size);
     static void operator delete(void* ptr, size_t size);
@@ -246,8 +251,16 @@ public:
     cRefHolder<cTSObjectSelection> mSelection;
 };
 
-// guess: stands in for the constructor, so that the vtables and their adjustor thunks are emitted.
-cTSAudioEvent::cTSAudioEvent() {}
+cTSAudioEvent::cTSAudioEvent()
+    : mRefCount(0), mUnknown28(0xdb53383b), mUnknown2c(0) {}
+
+cTSAudioEvent::cTSAudioEvent(uint32 id)
+    : mRefCount(0), mUnknown28(0xdb53383b), mUnknown2c(0) {
+    EventUnknown05(id);
+}
+
+cTSAudioEvent::~cTSAudioEvent() {
+}
 
 uint32 cTSAudioEvent::AddRef() {
     return _InterlockedIncrement(&mRefCount);
