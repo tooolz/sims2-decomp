@@ -121,6 +121,14 @@ bool NetworkFileCache::Shutdown() {
     return true;
 }
 
+void NetworkFileCache::DropAll() {
+    for (EntryMap::iterator it = mEntries.begin(); it != mEntries.end(); ++it) {
+        if (it->second.mBuffer)
+            it->second.mBuffer->Release();
+    }
+    mEntries.clear();
+}
+
 bool NetworkFileCache::FindEntry(const cRZString* url, NetworkFileCacheEntry** entry) {
     EntryMap::iterator it = mEntries.find(*url);
     if (it != mEntries.end()) {
