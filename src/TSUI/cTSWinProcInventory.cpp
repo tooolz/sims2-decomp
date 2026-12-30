@@ -368,7 +368,7 @@ public:
     virtual cTSInventory* GetInventory();        // guess
     virtual bool IsItemLocked(uint32 index);     // guess
     virtual void Panel54();
-    virtual void Panel55();
+    virtual void LoadInventoryItems();  // guess
     virtual void Panel56();
     virtual void UpdateTrashcanButton();         // guess
     virtual void SetOpen(bool open, short selection);  // guess
@@ -619,7 +619,7 @@ void cTSWinProcInventory::Close() {
     }
     CommitChanges();
     ClearCells();
-    Panel55();
+    LoadInventoryItems();
 }
 
 void cTSWinProcInventory::ClearCells() {
