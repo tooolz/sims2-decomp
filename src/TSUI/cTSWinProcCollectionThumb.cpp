@@ -179,6 +179,18 @@ public:
 // Stub: makes the compiler emit the vtable.
 cTSWinProcCollectionThumbnail::cTSWinProcCollectionThumbnail() {}  // guess
 
+// The game's destructor releases the two owning pointers (collection, then
+// picture image) and then runs the base-class destructor. Leaving the body
+// empty lets the compiler emit exactly that.
+cTSWinProcCollectionThumbnail::~cTSWinProcCollectionThumbnail() {}
+
+// Base-class destructors are defined out-of-line so the derived destructor
+// above can call them; they only destroy their own members.
+// Not matching yet
+cTSWinProcGridThumbnail::~cTSWinProcGridThumbnail() {}
+// Not matching yet
+cRZWinProc4::~cRZWinProc4() {}
+
 bool cTSWinProcCollectionThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     if (id != 0xecacf578) return cTSWinProcGridThumbnail::QueryInterface(id, out);
