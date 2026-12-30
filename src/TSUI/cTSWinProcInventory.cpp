@@ -255,6 +255,7 @@ public:
     virtual void List01();
     virtual void List02();
     virtual void List03();
+    virtual void List04();
     virtual void Clear();  // guess
 };
 
@@ -409,6 +410,10 @@ public:
     virtual void CleanupObjectList();
     virtual void CommitChanges();
     virtual void Clear();  // guess
+
+    void Open();    // guess
+    void Close();   // guess
+    void ClearCells();  // guess
 
     uint32 GetThumbnailScriptID();                                                    // guess
     bool IsItemMarked(uint32 index);                                                  // guess
@@ -603,4 +608,22 @@ void cTSWinProcInventory::CommitChanges() {
 void cTSWinProcInventory::Clear() {
     mThumbnails.clear();
     mItems.clear();
+}
+
+void cTSWinProcInventory::Open() {
+}
+
+void cTSWinProcInventory::Close() {
+    if (mHolder) {
+        mHolder->GetList()->Clear();
+    }
+    CommitChanges();
+    ClearCells();
+    Panel55();
+}
+
+void cTSWinProcInventory::ClearCells() {
+    // guess: placeholder body so the call is not inlined into Close()
+    uint32 count = mValues.size();
+    for (uint32 i = 0; i < count; ++i) mValues[i] = 0;
 }
