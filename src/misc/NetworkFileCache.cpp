@@ -100,6 +100,20 @@ public:
     uint32 mCallsSinceSweep;
 };
 
+uint32 NetworkFileCache::GetTime() {
+    return static_cast<uint32>(std::time(nullptr));
+}
+
+bool NetworkFileCache::GetDirectory(cRZString* directory) {
+    static_cast<std::string&>(*directory) = static_cast<const std::string&>(mDirectory);
+    return true;
+}
+
+bool NetworkFileCache::GetListFile(cRZString* name) {
+    static_cast<std::string&>(*name) = static_cast<const std::string&>(mListFile);
+    return true;
+}
+
 uint32 NetworkFileCache::GetSize(const cRZString* url) {
     NetworkFileCacheEntry* entry;
     if (FindEntry(url, &entry)) return entry->mSize;
@@ -122,11 +136,29 @@ bool NetworkFileCache::Shutdown() {
 }
 
 void NetworkFileCache::DropAll() {
-    for (EntryMap::iterator it = mEntries.begin(); it != mEntries.end(); ++it) {
+    EntryMap::iterator it = mEntries.begin();
+    EntryMap::iterator end = mEntries.end();
+    while (it != end) {
         if (it->second.mBuffer)
             it->second.mBuffer->Release();
+        ++it;
     }
     mEntries.clear();
+}
+
+bool NetworkFileCache::SetDefaultLifetime(int seconds) {
+    mDefaultLifetime = seconds;
+    return true;
+}
+
+bool NetworkFileCache::SetDiskLimit(uint32 bytes) {
+    mDiskLimit = bytes;
+    return true;
+}
+
+bool NetworkFileCache::SetMemoryLimit(uint32 bytes) {
+    mMemoryLimit = bytes;
+    return true;
 }
 
 bool NetworkFileCache::FindEntry(const cRZString* url, NetworkFileCacheEntry** entry) {
