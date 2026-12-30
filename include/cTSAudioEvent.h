@@ -10,7 +10,9 @@ class cTSObjectSelection : public cIGZUnknown {  // guess
 template <class T>
 class cRefHolder {  // guess
 public:
-    cRefHolder() : mPtr(0) {}
+    cRefHolder(T* ptr = 0) : mPtr(ptr) {  // guess
+        if (ptr) ptr->AddRef();
+    }
     cRefHolder& operator=(T* other);  // guess
     ~cRefHolder() {  // guess
         if (mPtr) mPtr->Release();
@@ -179,10 +181,7 @@ public:
     virtual bool FirstKeyAndValue(uint32* key, const void** value);
     virtual bool NextKeyAndValue(uint32* key, const void** value);
     virtual bool RemoveValue(const uint32& key);
-    ~cGZPropertySetT();  // guess: a user-declared (non-virtual) destructor makes
-                         // this base non-trivial so the cTSAudioEvent ctor carries
-                         // an EH frame; the game's cTSAudioEvent dtor calls the
-                         // out-of-line cGZPropertySetT dtor at 0xa01bed39.
+    virtual ~cGZPropertySetT();  // guess
     virtual void SetUnknown14();
     bool GetValue(const uint32& key, ITSProperty& value);
     bool HasValue(const uint32& key);
@@ -248,7 +247,8 @@ public:
     int mUnknown24;
     uint32 mUnknown28;
     uint32 mUnknown2c;
-    // The game's ctor sets mSelection to 0 with no EH phase variable, so it is a
-    // plain pointer; ~cTSAudioEvent releases it manually.
+    // The game's ctor zero-initializes this slot and the dtor releases it
+    // through the vtable, but the ctor carries no exception-state stores, so
+    // the slot is a plain pointer, not an owning holder.
     cTSObjectSelection* mSelection;  // guess
 };
