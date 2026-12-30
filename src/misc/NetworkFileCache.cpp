@@ -104,11 +104,14 @@ uint32 NetworkFileCache::GetTime() {
     return static_cast<uint32>(std::time(nullptr));
 }
 
+// Not matching yet: the game keeps an EBP frame pointer here, which only the
+// cpp_size_noeh_fp profile (/Oy-) reproduces; under cpp_size /Oy omits it.
 bool NetworkFileCache::GetDirectory(cRZString* directory) {
     static_cast<std::string&>(*directory) = static_cast<const std::string&>(mDirectory);
     return true;
 }
 
+// Not matching yet: needs the cpp_size_noeh_fp profile (/Oy-) for the frame pointer.
 bool NetworkFileCache::GetListFile(cRZString* name) {
     static_cast<std::string&>(*name) = static_cast<const std::string&>(mListFile);
     return true;
@@ -146,16 +149,20 @@ void NetworkFileCache::DropAll() {
     mEntries.clear();
 }
 
+// Not matching yet: the game keeps an EBP frame pointer here, which only the
+// cpp_size_noeh_fp profile (/Oy-) reproduces; under cpp_size /Oy omits it.
 bool NetworkFileCache::SetDefaultLifetime(int seconds) {
     mDefaultLifetime = seconds;
     return true;
 }
 
+// Not matching yet: needs the cpp_size_noeh_fp profile (/Oy-) for the frame pointer.
 bool NetworkFileCache::SetDiskLimit(uint32 bytes) {
     mDiskLimit = bytes;
     return true;
 }
 
+// Not matching yet: needs the cpp_size_noeh_fp profile (/Oy-) for the frame pointer.
 bool NetworkFileCache::SetMemoryLimit(uint32 bytes) {
     mMemoryLimit = bytes;
     return true;
