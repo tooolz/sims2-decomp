@@ -1,1 +1,0 @@
-// Removed: throw() experiment is not allowed by the source rules.
