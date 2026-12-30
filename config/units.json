@@ -12296,6 +12296,16 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/TS/cTSAudioEvent_ctor.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSAudioEvent@@QAE@I@Z": "a020ff24"
+  },
+  "locals": {
+   "__ehhandler$??0cTSAudioEvent@@QAE@I@Z": "a0d1f7dd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioKeyFilter.cpp": {
   "category": "game",
   "functions": {

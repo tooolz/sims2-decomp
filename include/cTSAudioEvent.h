@@ -199,9 +199,9 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    // The game's ctor calls this with no EH cleanup scope, so it is
-    // non-throwing; throw() lets the compiler skip the ctor cleanup flag.
-    virtual void EventUnknown05(uint32 value) throw();
+    // The game's constructor calls this out of line with no EH state
+    // variable, i.e. the game treated it as unable to throw.
+    __declspec(nothrow) virtual void EventUnknown05(uint32 value);
     virtual void UnknownE05(uint32 value);
     virtual void UnknownE11(uint32 value);
     virtual void UnknownE12(uint32 value);
