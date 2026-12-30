@@ -248,7 +248,6 @@ public:
     uint32 mUnknown28;
     uint32 mUnknown2c;
     // The game's ctor zero-initializes this slot and the dtor releases it
-    // through the vtable, but the ctor carries no exception-state stores, so
-    // the slot is a plain pointer, not an owning holder.
-    cTSObjectSelection* mSelection;  // guess
+    // through the vtable, so it is an owning reference-counted holder.
+    cRZAutoRefCount<cTSObjectSelection> mSelection;  // guess
 };
