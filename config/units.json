@@ -26193,6 +26193,7 @@
    "??_GcTSWinProcInventory@@UAEPAXI@Z": "a066834e",
    "?CleanupObjectList@cTSWinProcInventory@@UAEXXZ": "a066a3d7",
    "?Clear@cTSWinProcInventory@@UAEXXZ": "a0668d96",
+   "?Close@cTSWinProcInventory@@QAEXXZ": "a066ae33",
    "?CommitChanges@cTSWinProcInventory@@UAEXXZ": "a066908f",
    "?CreateThumbnail@cTSWinProcInventory@@UAEPAVcTSWinProcInventoryPanelThumbnail@@XZ": "a066955f",
    "?GetItemCount@cTSWinProcInventory@@UAEHXZ": "a0669e64",

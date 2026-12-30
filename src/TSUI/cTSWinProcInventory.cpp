@@ -447,7 +447,8 @@ bool cTSWinProcInventory::onDetach(cIGZWin* window, const cGZMessage& message) {
     mObjects.clear();
     mItems.clear();
     if (mHolder) {
-        mHolder->GetList()->Clear();
+        // The game calls the list method at vtable slot 0x10 here, not Clear (0x14).
+        mHolder->GetList()->List04();
         mHolder = 0;
     }
     mSource = 0;
