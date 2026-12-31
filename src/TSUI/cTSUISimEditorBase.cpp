@@ -6,7 +6,7 @@
 // declarations already used in the pet-dialog units.
 #include "IGZUnknown.h"
 
-class cTSUISimEditorBase {  // guess: minimal stand-in, layout must match the real class
+class cTSUISimEditorBase : public cIGZUnknown {  // guess: minimal declaration, layout must match the real class
 public:
     unsigned char mPad04[0x10 - 0x04];  // guess
     uint32 mField10;  // guess: +0x10, the changed-flags mask
@@ -14,5 +14,7 @@ public:
 };
 
 void cTSUISimEditorBase::ClearChanged() {
-    mField10 = mField10 & 0;  // The game emits an AND against memory here, not a MOV.
+    // The game emits an AND against memory here (old-MSVC idiom); /O1 in the
+    // cpp_size profile reproduces it, /O2 folds it to a MOV store instead.
+    mField10 &= 0;
 }
