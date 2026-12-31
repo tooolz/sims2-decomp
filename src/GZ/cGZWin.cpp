@@ -500,6 +500,9 @@ uint32 cGZWin::PackKey(uint16 key, uint32 scan) {
     return (scan << 16) | key;
 }
 
+// Not matching yet: the body matches the game's code, but the correct mangled
+// name is a cIGZWin virtual (?Win118@cIGZWin@@UAE_NVcRZColor@@@Z), not a
+// cGZWin method, so this spelling cannot be registered.
 bool cGZWin::Win118(cRZColor color) {
     mBackgroundColor.mValue = color.mValue;
     return true;
