@@ -12,9 +12,16 @@ struct cRZRect {  // guess
     long mBottom;
 };
 
-union cRZColor {  // guess
-    uint32 mValue;
-    uint8 mBytes[4];
+// The game mangles Win118's parameter as class cRZColor (?Win118@cIGZWin@@UAE_
+// NVcRZColor@@@Z), and the game's code shows it is a 4-byte object read both as
+// a u32 (Win120, GetBackgroundColor) and byte-by-byte (GetWinColor,
+// GetWinFillColor), so the u32/byte views must overlap.
+class cRZColor {  // guess
+public:
+    union {
+        uint32 mValue;
+        uint8 mBytes[4];
+    };
 };
 
 class cIGZGraphicSystem : public cIGZUnknown {  // guess
@@ -107,14 +114,14 @@ public:
     virtual cIGZWin* GetParent();  // guess
     virtual void Win12();
     virtual void Win13();
-    virtual void Win14();
+    virtual bool Win14(uint32 id);  // guess: returns bool, takes an id (OwnerHandles passes it through)
     virtual void Win15();
-    virtual void Win16();
+    virtual void Win16(long value);  // guess: takes the argument SetCaption forwards
     virtual void Win17();
     virtual void Win18();
     virtual void Win19();
     virtual void Win20();
-    virtual void Win21();
+    virtual void Win21(uint32 type);  // guess: DestroyFromMessage forwards the message type
     virtual void Win22();
     virtual void Win23();
     virtual void Win24();
@@ -124,8 +131,8 @@ public:
     virtual void Win28();
     virtual void Win29();
     virtual void Win30();
-    virtual void Win31();
-    virtual void Win32();
+    virtual bool Win31(cIGZWin* window);  // guess: returns bool, takes the child (BringToFront)
+    virtual bool Win32(cIGZWin* window);  // guess: returns bool, takes the child (MoveToEnd)
     virtual void Win33();
     virtual void Win34();
     virtual void Win35();
@@ -183,7 +190,7 @@ public:
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
-    virtual void Win90();
+    virtual void SetCaption(long value);  // guess: the Win90 slot; symbols.json dual-registers it as SetCaption
     virtual void Win91();
     virtual void Win92();
     virtual void Win93();
@@ -355,6 +362,11 @@ public:
     void GetTag(uint32& tag);  // guess
     void SetTag(uint32 tag);  // guess
     bool GetBackgroundColorValue(uint32& color);  // guess
+    bool BringToFront();  // guess
+    bool MoveToEnd();  // guess
+    bool OwnerHandles(uint32 id);  // guess: passes the id through to the owner
+    void SetSizeFrom(const cRZRect& rect);  // guess
+    void SetDelays(uint32 delay1, uint32 delay2);  // guess
     bool SetKeyboard(void* keyboard);  // guess
     bool AttachWinMgr(cIGZWinMgr* winMgr);  // guess
     void TakeFocus();  // guess
@@ -374,6 +386,7 @@ public:
     void SetCapture();  // guess
     uint32 GetBackgroundColor();  // guess
     void GetWinColor(uint8& r, uint8& g, uint8& b);
+    void DestroyFromMessage(uint32 type, uint32 unused);  // guess
 
 private:
     cIGZWinMgr* mWinMgr;  // guess
@@ -500,11 +513,12 @@ uint32 cGZWin::PackKey(uint16 key, uint32 scan) {
     return (scan << 16) | key;
 }
 
-// Not matching yet: the body matches the game's code, but the correct mangled
-// name is a cIGZWin virtual (?Win118@cIGZWin@@UAE_NVcRZColor@@@Z), not a
-// cGZWin method, so this spelling cannot be registered.
-bool cGZWin::Win118(cRZColor color) {
-    mBackgroundColor.mValue = color.mValue;
+// The game registers this address as the cIGZWin virtual
+// (?Win118@cIGZWin@@UAE_NVcRZColor@@@Z); the base-class implementation writes
+// the color into the concrete window's layout at offset 0xf4 (cGZWin's
+// mBackgroundColor).
+bool cIGZWin::Win118(cRZColor color) {
+    *reinterpret_cast<uint32*>(reinterpret_cast<char*>(this) + 0xf4) = color.mValue;
     return true;
 }
 
@@ -651,4 +665,48 @@ void cGZWin::GetWinColor(uint8& r, uint8& g, uint8& b) {
 
 bool cGZWin::IsVisible() {
     return GetFlag(0x4000);
+}
+
+bool cGZWin::BringToFront() {
+    if (mParent) {
+        return mParent->Win31(this);
+    }
+    return false;
+}
+
+bool cGZWin::MoveToEnd() {
+    if (mParent) {
+        return mParent->Win32(this);
+    }
+    return false;
+}
+
+bool cGZWin::OwnerHandles(uint32 id) {
+    // The game tail-calls the owner, passing its own argument straight through.
+    if (mOwner) {
+        return mOwner->Win14(id);
+    }
+    return false;
+}
+
+void cGZWin::SetSizeFrom(const cRZRect& rect) {
+    // The game passes the rect's left/top straight to SetSize.
+    SetSize(rect.mLeft, rect.mTop);
+}
+
+void cGZWin::SetDelays(uint32 delay1, uint32 delay2) {
+    mDelays[0] = delay1;
+    mDelays[1] = delay2;
+}
+
+void cGZWin::DestroyFromMessage(uint32 type, uint32 unused) {
+    // The game ignores the second argument and forwards the first to Win21.
+    Win21(type);
+}
+
+// guess - the game forwards the argument's stack slot to the virtual at vtable
+// slot 16 (Win16) of the object embedded at +0x60, tail-jumping because the
+// callee cleans the same 4 bytes (it never reads the value itself).
+void cIGZWin::SetCaption(long value) {
+    reinterpret_cast<cIGZWin*>(reinterpret_cast<char*>(this) + 0x60)->Win16(value);
 }

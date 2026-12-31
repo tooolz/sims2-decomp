@@ -4290,6 +4290,7 @@
   "category": "game",
   "functions": {
    "?AttachWinMgr@cGZWin@@QAE_NPAVcIGZWinMgr@@@Z": "a0933fb1",
+   "?DestroyFromMessage@cGZWin@@QAEXII@Z": "a0930f19",
    "?DestroyWindow@cGZWin@@QAE_NXZ": "a093061f",
    "?DispatchChildMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z": "a0930cba",
    "?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z": "a0930c91",
@@ -4317,6 +4318,7 @@
    "?Release@cGZWin@@UAEIXZ": "a0932619",
    "?ReleaseCapture@cGZWin@@QAEXXZ": "a0930f61",
    "?SetAreaRect@cGZWin@@QAEXABUcRZRect@@@Z": "a062ab36",
+   "?SetCaption@cIGZWin@@UAEXJ@Z": "a0932bdd",
    "?SetCapture@cGZWin@@QAEXXZ": "a0930f6d",
    "?SetDragOrigin@cGZWin@@QAEXJJ@Z": "a0933f49",
    "?SetFocusChild@cGZWin@@QAE_NPAVcIGZWin@@@Z": "a0932ef2",
@@ -4325,6 +4327,7 @@
    "?SetNeedsRedraw@cGZWin@@QAEXXZ": "a0931862",
    "?SetTag@cGZWin@@QAEXI@Z": "a0933038",
    "?TakeFocus@cGZWin@@QAEXXZ": "a0932ee3",
+   "?Win118@cIGZWin@@UAE_NVcRZColor@@@Z": "a0932c79",
    "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
    "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
    "?Win153@cGZWin@@UAE_NPAVcIGZWin@@@Z": "a0930f25",
