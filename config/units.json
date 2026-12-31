@@ -19253,7 +19253,8 @@
  "src/TS/cTSResourceString.cpp": {
   "category": "game",
   "functions": {
-   "??0cTSResourceString@@QAE@XZ": "a01d0fb0"
+   "??0cTSResourceString@@QAE@XZ": "a01d0fb0",
+   "??4cTSResourceString@@QAEAAV0@ABV0@@Z": "a01d1000"
   },
   "locals": {},
   "profile": "cpp"

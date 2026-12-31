@@ -12,6 +12,7 @@
 class cTSResourceString : public cRZString {  // guess
 public:
     cTSResourceString();
+    cTSResourceString& operator=(const cTSResourceString& other);
 
     uint32 mType;      // guess: resource type at 0x20
     uint32 mGroup;     // guess: resource group at 0x24
@@ -23,4 +24,18 @@ public:
 
 cTSResourceString::cTSResourceString()
     : mType(0), mGroup(0), mIndices(0), mKey(0), mFlag0(0), mFlag1(0) {
+}
+
+cTSResourceString& cTSResourceString::operator=(const cTSResourceString& other) {
+    if (&other != this) {
+        // The game copies the text and the key fields but leaves mRefCount alone.
+        const std::string& src = other;
+        if (&static_cast<std::string&>(*this) != &src) {  // The game re-checks the string subobjects too.
+            static_cast<std::string&>(*this).assign(src.data(), src.size());
+        }
+        memcpy(&mType, &other.mType, sizeof(mType) + sizeof(mGroup) + sizeof(mIndices) + sizeof(mKey));
+        mFlag0 = other.mFlag0;
+        mFlag1 = other.mFlag1;
+    }
+    return *this;
 }
