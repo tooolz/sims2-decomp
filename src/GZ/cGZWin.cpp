@@ -5,6 +5,13 @@ typedef unsigned char uint8;
 
 struct cGZMessage;
 
+struct cRZRect {  // guess
+    long mLeft;
+    long mTop;
+    long mRight;
+    long mBottom;
+};
+
 union cRZColor {  // guess
     uint32 mValue;
     uint8 mBytes[4];
@@ -150,7 +157,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess: vtable slot 64, the game names it Win64/SetArea
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -204,7 +211,7 @@ public:
     virtual void Win115();
     virtual void Win116();
     virtual void Win117();
-    virtual void Win118();
+    virtual bool Win118(cRZColor color);
     virtual void Win119(uint32 color);
     virtual void Win120(long r, long g, long b);
     virtual void Win121();
@@ -326,6 +333,7 @@ public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual void Win84(uint32 value);
+    virtual bool Win118(cRZColor color);
     virtual void Win119(uint32 color);
     virtual void Win120(long r, long g, long b);
     virtual ~cGZWin();
@@ -340,6 +348,18 @@ public:
     bool IsChild(cIGZWin* window);  // guess
     bool SetFocusChild(cIGZWin* window);  // guess
     void SetDragOrigin(long x, long y);  // guess
+    void SetAreaRect(const cRZRect& rect);
+    bool IsFlagSet(uint32 flag);  // guess
+    long GetWidth();  // guess
+    long GetHeight();  // guess
+    void GetTag(uint32& tag);  // guess
+    void SetTag(uint32 tag);  // guess
+    bool GetBackgroundColorValue(uint32& color);  // guess
+    bool SetKeyboard(void* keyboard);  // guess
+    bool AttachWinMgr(cIGZWinMgr* winMgr);  // guess
+    void TakeFocus();  // guess
+    void HideWindow();  // guess
+    uint32 PackKey(uint16 key, uint32 scan);  // guess
     uint32 MakeColor(uint32 r, uint32 g, uint32 b);
     void LockChildren();
     bool DestroyWindow();  // guess
@@ -357,28 +377,39 @@ public:
 
 private:
     cIGZWinMgr* mWinMgr;  // guess
-    char mUnknown08[4];
-    uint32 mRefCount;  // guess
-    char mUnknown10[0x44];
-    cGZWinChildList* mChildren;  // guess
-    char mUnknown58[4];
-    cIGZWin* mUnknown5C;  // guess
-    char mUnknown60[4];  // guess: the window's caption string pointer lives here
-    char mUnknown64[0x20];
-    cIGZColorConverter* mColorConverter;  // guess
-    char mUnknown88[4];
-    bool mbNeedsRedraw;  // guess
-    char mUnknown8D[0x13];
-    std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
+    void* mKeyboard;  // guess: +0x08
+    uint32 mRefCount;  // guess: +0x0c
+    uint32 mID;  // guess: +0x10
+    long mAnchorArea[4];  // guess: +0x14
+    long mScreenArea[4];  // guess: +0x24
+    long mLocalArea[4];  // guess: +0x34
+    long mClipArea[4];  // guess: +0x44
+    cGZWinChildList* mChildren;  // guess: +0x54, LockChildren increments the counter at +0x58
+    cIGZWin* mParent;  // guess: +0x58
+    cIGZWin* mUnknown5C;  // guess: +0x5c, the window Win153 focuses
+    char mCaption[32];  // guess: +0x60
+    void* mBuffer;  // guess: +0x80
+    cIGZColorConverter* mColorConverter;  // guess: +0x84
+    void* mDrawContext;  // guess: +0x88
+    bool mbNeedsRedraw;  // guess: +0x8c
+    char mUnknown8D[3];  // guess: +0x8d
+    void* mCursor;  // guess: +0x90
+    cIGZWin* mOwner;  // guess: +0x94
+    char mProperties[8];  // guess: +0x98
+    std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess: +0xa0
     char mUnknownA8[8];
-    bool mbDispatchingMessage;  // guess
-    char mUnknownB1[0xf];
-    long mDragX;  // guess
-    long mDragY;  // guess
-    char mUnknownC8[0x20];
-    uint32 mFlags;  // guess
-    char mUnknownEC[8];
-    cRZColor mFillColor;  // guess
+    bool mbDispatchingMessage;  // guess: +0xb0
+    char mUnknownB1[3];  // guess: +0xb1
+    uint32 mDelays[2];  // guess: +0xb4
+    uint32 mKey;  // guess: +0xbc
+    long mDragX;  // guess: +0xc0
+    long mDragY;  // guess: +0xc4
+    long mArea[4];  // guess: +0xc8
+    long mBufferArea[4];  // guess: +0xd8
+    uint32 mFlags;  // guess: +0xe8
+    uint32 mStyle;  // guess: +0xec
+    uint32 mTag;  // guess: +0xf0
+    cRZColor mBackgroundColor;  // guess: +0xf4
 };
 
 uint32 cGZWin::Release() {
@@ -417,6 +448,63 @@ void cGZWin::SetDragOrigin(long x, long y) {
     mDragY = y;
 }
 
+void cGZWin::SetAreaRect(const cRZRect& rect) {
+    SetArea(rect.mLeft, rect.mTop, rect.mRight, rect.mBottom);
+}
+
+bool cGZWin::IsFlagSet(uint32 flag) {
+    return (mFlags & flag) != 0;
+}
+
+long cGZWin::GetWidth() {
+    return mArea[2] - mArea[0];
+}
+
+long cGZWin::GetHeight() {
+    return mArea[3] - mArea[1];
+}
+
+void cGZWin::GetTag(uint32& tag) {
+    tag = mTag;
+}
+
+void cGZWin::SetTag(uint32 tag) {
+    mTag = tag;
+}
+
+bool cGZWin::GetBackgroundColorValue(uint32& color) {
+    color = mBackgroundColor.mValue;
+    return true;
+}
+
+bool cGZWin::SetKeyboard(void* keyboard) {
+    mKeyboard = keyboard;
+    return keyboard != 0;
+}
+
+bool cGZWin::AttachWinMgr(cIGZWinMgr* winMgr) {
+    mWinMgr = winMgr;
+    return winMgr != 0;
+}
+
+void cGZWin::TakeFocus() {
+    // The game doesn't null-check the win manager either.
+    mWinMgr->GZSetFocus(this);
+}
+
+void cGZWin::HideWindow() {
+    SetFlag(1, false);
+}
+
+uint32 cGZWin::PackKey(uint16 key, uint32 scan) {
+    return (scan << 16) | key;
+}
+
+bool cGZWin::Win118(cRZColor color) {
+    mBackgroundColor.mValue = color.mValue;
+    return true;
+}
+
 void cGZWin::Win84(uint32 value) {
     SetFlag(1, value);
 }
@@ -428,12 +516,12 @@ void cGZWin::Win119(uint32 color) {
 }
 
 void cGZWin::Win120(long r, long g, long b) {
-    mFillColor.mValue = ((uint8(r) << 8 | uint8(g)) << 8) | uint8(b);
+    mBackgroundColor.mValue = ((uint8(r) << 8 | uint8(g)) << 8) | uint8(b);
 }
 
 uint32 cGZWin::GetWinFillColor() {
-    return GetGraphicSystem()->MakeColor(mFillColor.mBytes[2], mFillColor.mBytes[1],
-                                        mFillColor.mBytes[0]);
+    return GetGraphicSystem()->MakeColor(mBackgroundColor.mBytes[2], mBackgroundColor.mBytes[1],
+                                        mBackgroundColor.mBytes[0]);
 }
 
 bool cGZWin::QueryInterface(uint32 id, void** out) {
@@ -549,13 +637,13 @@ void cGZWin::SetCapture() {
 }
 
 uint32 cGZWin::GetBackgroundColor() {
-    return mFillColor.mValue | 0xff000000;
+    return mBackgroundColor.mValue | 0xff000000;
 }
 
 void cGZWin::GetWinColor(uint8& r, uint8& g, uint8& b) {
-    r = mFillColor.mBytes[2];
-    g = mFillColor.mBytes[1];
-    b = mFillColor.mBytes[0];
+    r = mBackgroundColor.mBytes[2];
+    g = mBackgroundColor.mBytes[1];
+    b = mBackgroundColor.mBytes[0];
 }
 
 bool cGZWin::IsVisible() {

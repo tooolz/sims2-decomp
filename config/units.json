@@ -4308,6 +4308,7 @@
    "?Refresh@cGZWin@@QAEXXZ": "a0931819",
    "?Release@cGZWin@@UAEIXZ": "a0932619",
    "?ReleaseCapture@cGZWin@@QAEXXZ": "a0930f61",
+   "?SetAreaRect@cGZWin@@QAEXABUcRZRect@@@Z": "a062ab36",
    "?SetCapture@cGZWin@@QAEXXZ": "a0930f6d",
    "?SetDragOrigin@cGZWin@@QAEXJJ@Z": "a0933f49",
    "?SetFocusChild@cGZWin@@QAE_NPAVcIGZWin@@@Z": "a0932ef2",
