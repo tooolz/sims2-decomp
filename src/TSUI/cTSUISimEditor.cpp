@@ -2,6 +2,7 @@
 #include <list>
 #include <unordered_map>
 #include "IGZUnknown.h"
+#include "cGZDBSegmentDirectoryFiles.h"
 
 // guess: member and method names are inferred from behaviour and from the Mac version.
 
@@ -61,6 +62,52 @@ public:
 
     unsigned char mPad00[0x244];  // guess
     uint32 mField244;  // guess
+    unsigned char mPad248[0x294 - 0x248];  // guess
+    unsigned char mField294;  // guess: the category byte GetAllCategories returns
+};
+
+// guess: the appearance object Editor31 returns; the virtual slots are inferred from
+// the tail calls the editor makes through it.
+class cITSAppearance {  // guess
+public:
+    virtual void Appearance00();
+    virtual void Appearance04();
+    virtual void Appearance08();
+    virtual void Appearance0c();
+    virtual void Appearance10();
+    virtual void Appearance14();
+    virtual void Appearance18();
+    virtual void Appearance1c();
+    virtual void Appearance20();
+    virtual void Appearance24();
+    virtual void Appearance28();
+    virtual void Appearance2c();
+    virtual void Appearance30();
+    virtual void Appearance34();
+    virtual void Appearance38();
+    virtual void Appearance3c();
+    virtual void Appearance40();
+    virtual void Appearance44();
+    virtual void Appearance48();
+    virtual void Appearance4c();
+    virtual void Appearance50();
+    virtual void Appearance54();
+    virtual void Appearance58();
+    virtual void Appearance5c();
+    virtual void Appearance60();
+    virtual void Appearance64();
+    virtual void Appearance68();
+    virtual void Appearance6c();
+    virtual uint32 GetSkinTone();    // guess: +0x70
+    virtual void Appearance74();
+    virtual uint32 GetEyeColor();    // guess: +0x78
+    virtual uint32 GetAltEyeColor();  // guess: +0x7c
+    virtual void Appearance80();
+    virtual uint32 GetCoatFlags();   // guess: +0x84
+    virtual void Appearance88();
+    virtual void Appearance8c();
+    virtual uint32 GetPbdNames();    // guess: +0x90
+    virtual uint32 GetPaccNames();   // guess: +0x94
 };
 
 class cGZCharCacheMap {  // guess
@@ -117,7 +164,7 @@ public:
     virtual void* Editor28();  // guess
     virtual void Editor29();
     virtual void ForgetUndoSteps();  // guess
-    virtual void Editor31();
+    virtual cITSAppearance* Editor31();  // guess: returns the appearance object
     virtual void Editor32();
     virtual const cSimAppearanceKey& GetAppearanceKey();  // guess
     virtual uint32 GetSpecies();  // guess
@@ -126,8 +173,11 @@ public:
     UI_V(36) UI_V(37) UI_V(38) UI_V(39) UI_V(40) UI_V(41) UI_V(42) UI_V(43) UI_V(44) UI_V(45)
     UI_V(46) UI_V(47) UI_V(48) UI_V(49) UI_V(50) UI_V(51) UI_V(52) UI_V(53) UI_V(54) UI_V(55)
     UI_V(56) UI_V(57) UI_V(58) UI_V(59) UI_V(60) UI_V(61) UI_V(62) UI_V(63) UI_V(64) UI_V(65)
-    UI_V(66) UI_V(67) UI_V(68) UI_V(69) UI_V(70) UI_V(71) UI_V(72) UI_V(73) UI_V(74) UI_V(75)
-    UI_V(76) UI_V(77) UI_V(78)
+    UI_V(66) UI_V(67) UI_V(68) UI_V(69) UI_V(70)
+#undef UI_V
+    virtual uint32 Editor71(uint32 id);  // guess: +0x11c, takes a data id
+#define UI_V(n) virtual void Editor##n();
+    UI_V(72) UI_V(73) UI_V(74) UI_V(75) UI_V(76) UI_V(77) UI_V(78)
 #undef UI_V
     virtual SimEditorData* GetOutfitData(uint32 age, uint32 gender);  // guess
     virtual SimEditorData* GetSimEditorData();  // guess
@@ -146,9 +196,31 @@ public:
     virtual uint32 GetAgeCount();  // guess
     virtual uint32 GetAgeAt(uint32 index);  // guess
     virtual void ClearChanged();  // guess
+    uint32 GetAspiration();  // guess
+    uint32 GetStarSign();  // guess
+    uint32 GetGenderCount();  // guess
+    unsigned char GetAllCategories();  // guess
+    uint32 GetEyeColor();  // guess
+    uint32 GetAltEyeColor();  // guess
+    uint32 GetSkinTone();  // guess
+    uint32 GetCoatFlags();  // guess
+    uint32 GetPaccNames();  // guess
+    uint32 GetPbdNames();  // guess
+    bool ShowsHiddenContent();  // guess
+    void SetShowsHiddenContent(bool value);  // guess
+    uint32 Random(uint32 range);  // guess
+    void MarkChanged(uint32 flags);  // guess
+    // The two flag helpers are out-of-line in the game and are not part of this
+    // decomp yet; they are only declared so the methods above can call them.
+    bool TestHiddenFlags(uint32 mask, bool all);  // guess
+    void SetHiddenFlags(uint32 mask, bool set);  // guess
 
     cITSUISimEditor* mField4;  // guess: +0x04
-    unsigned char mPad08[0x138 - 8];  // guess
+    unsigned char mPad08[8];  // guess
+    uint32 mField10;  // guess: +0x10, the changed-flags mask
+    uint32 mField14;  // guess: +0x14, the hidden-content flag mask
+    cRZRandom mRandom;  // guess: +0x18
+    unsigned char mPad24[0x138 - 0x24];  // guess
     uint32 mField138;  // guess: +0x138
     unsigned char mPad13c[0x17c - 0x13c];  // guess
     cHistoryMap mHistory;  // guess: +0x17c (absolute +0x2e4)
@@ -226,6 +298,84 @@ void cTSUISimEditor::ApplyOverlay(uint32 p1, uint32 p2, uint32 p3, uint32 p4, ui
     cOutfit* outfit = data->OutfitFor(age, gender, 1);
     Editor10(1);
     mField4->Editor35(outfit, &p1, p5, p6);
+}
+
+uint32 cTSUISimEditorBase::GetAgeAt(uint32 index) {
+    if (Editor28() == 0) {
+        switch (index) {
+        case 0: return 0;
+        case 1: return 1;
+        case 2: return 2;
+        case 3: return 3;
+        case 4: return 4;
+        default: return 3;
+        }
+    }
+    switch (index) {
+    case 0: return 3;
+    case 1: return 4;
+    default: return 3;
+    }
+}
+
+void cTSUISimEditorBase::ClearChanged() {
+    mField10 &= 0;  // The game emits an AND against memory here, not a MOV.
+}
+
+void cTSUISimEditorBase::MarkChanged(uint32 flags) {
+    mField10 |= flags;
+}
+
+uint32 cTSUISimEditorBase::GetAspiration() {
+    return Editor71(0x2e);
+}
+
+uint32 cTSUISimEditorBase::GetStarSign() {
+    return Editor71(0x46);
+}
+
+uint32 cTSUISimEditorBase::GetGenderCount() {
+    return Editor28() == 0 ? 2 : 1;
+}
+
+unsigned char cTSUISimEditorBase::GetAllCategories() {
+    return GetSimEditorData()->mField294;
+}
+
+uint32 cTSUISimEditorBase::GetEyeColor() {
+    return Editor31()->GetEyeColor();
+}
+
+uint32 cTSUISimEditorBase::GetAltEyeColor() {
+    return Editor31()->GetAltEyeColor();
+}
+
+uint32 cTSUISimEditorBase::GetSkinTone() {
+    return Editor31()->GetSkinTone();
+}
+
+uint32 cTSUISimEditorBase::GetCoatFlags() {
+    return Editor31()->GetCoatFlags();
+}
+
+uint32 cTSUISimEditorBase::GetPaccNames() {
+    return Editor31()->GetPaccNames();
+}
+
+uint32 cTSUISimEditorBase::GetPbdNames() {
+    return Editor31()->GetPbdNames();
+}
+
+bool cTSUISimEditorBase::ShowsHiddenContent() {
+    return TestHiddenFlags(2, false);
+}
+
+void cTSUISimEditorBase::SetShowsHiddenContent(bool value) {
+    SetHiddenFlags(2, value);
+}
+
+uint32 cTSUISimEditorBase::Random(uint32 range) {
+    return mRandom.RandomUint32Uniform(range);
 }
 
 uint32 cTSUISimEditor::GetAgeAt(uint32 index) {
