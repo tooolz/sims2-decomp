@@ -318,9 +318,10 @@ uint32 cTSUISimEditorBase::GetAgeAt(uint32 index) {
     }
 }
 
-void cTSUISimEditorBase::ClearChanged() {
-    mField10 &= 0;  // The game emits an AND against memory here, not a MOV.
-}
+// The base ClearChanged is deliberately NOT defined in this translation unit:
+// the game's cTSUISimEditor::ClearChanged calls it out of line (a direct call to
+// a0754191), and if the body were visible here the compiler would inline it and
+// the match would be lost. Its definition lives in src/TSUI/cTSUISimEditorBase.cpp.
 
 void cTSUISimEditorBase::MarkChanged(uint32 flags) {
     mField10 |= flags;
