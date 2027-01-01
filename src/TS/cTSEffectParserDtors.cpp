@@ -44,3 +44,8 @@ public:
 // guess: empty, only so that the compiler emits the vtables and ??_G
 cTSEffectsParser::cTSEffectsParser() {}
 cTSLightingParserState::cTSLightingParserState() {}
+
+// The game's complete-object destructor; the compiler generates the member/base
+// destruction around this empty body.
+cTSEffectsParser::~cTSEffectsParser() throw() {}
+cTSLightingParserState::~cTSLightingParserState() throw() {}
