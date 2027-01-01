@@ -33,6 +33,7 @@ struct sTrack {
     uint32 mType;  // guess
     uint64 mListID;  // guess
     bool mEnabled;  // guess
+    bool mUnknown39;  // guess
 };
 
 // Owning pointer whose copies add a reference.
@@ -504,7 +505,6 @@ void cTSWinProcSongTrack::SetX(int x) {
     mWindow->SetPosition(x, mWindow->GetTop());
 }
 
-// Not matching yet
 void cTSWinProcSongTrack::Refresh() {
     int x = 0;
     int y = 0;
