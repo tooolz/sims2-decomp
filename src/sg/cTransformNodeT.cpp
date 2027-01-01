@@ -19,9 +19,16 @@ enum eCloneMode {  // guess
 
 // The game initializes a 0x7fffffff sentinel at 0x1c before the transform,
 // then stores the identity transform (translation 0,0,0; orientation 0,0,0,1).
-cTransformNodeImpl::cTransformNodeImpl()
-    : mUnknown1c(0x7fffffff),  // guess
-      mTransform{{0, 0, 0}, {0, 0, 0, 1}} {  // guess
+// mUnknown1c belongs to the grandparent class, so the body assigns it.
+cTransformNodeImpl::cTransformNodeImpl() {  // guess
+    mUnknown1c = 0x7fffffff;
+    mTransform.mTranslation.x = 0.0f;
+    mTransform.mTranslation.y = 0.0f;
+    mTransform.mTranslation.z = 0.0f;
+    mTransform.mOrientation.x = 0.0f;
+    mTransform.mOrientation.y = 0.0f;
+    mTransform.mOrientation.z = 0.0f;
+    mTransform.mOrientation.w = 1.0f;
 }
 
 // Attributes that all transform nodes share.
