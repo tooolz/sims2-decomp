@@ -1120,6 +1120,7 @@ void cTSWinProcGrid::SetViewMode(uint32 mode, bool remember) {
     }
 }
 
+// Not matching yet
 cTSWinProcNeighborGrid::~cTSWinProcNeighborGrid() {}
 
 bool cTSWinProcNeighborGrid::Shutdown(void* a, void* b) {
