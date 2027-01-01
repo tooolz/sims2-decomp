@@ -11166,6 +11166,7 @@
  "?Part5cd0@cTSObject@@QAEXH@Z": "a0545cd0",
  "?Part5f60@cTSObject@@QAEXPAUcVector3@@HM@Z": "a0545f60",
  "?PartsOfSpecies@nTSCASCore@@YAIIPBUcGZPersistResourceKey@@@Z": "a0b605c0",
+ "?Path04@cPath@nPathPlanner@@QAEXXZ": "a020a400",
  "?PathCost@cQuadTreeCell@nPathPlanner@@QAEMPAXMMMMHH@Z": "a0205570",
  "?PathCostVia@cQuadTreeCell@nPathPlanner@@QAEMPAXMMMMPAVcAStarGraphNode@2@HH@Z": "a0205730",
  "?PatternName@cWorldDB@nTSWorld@@QAE?AUcPatternName@2@ABI@Z": "a0d0df10",

@@ -13364,6 +13364,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cPathPlannerRooms.cpp": {
+  "category": "game",
+  "functions": {
+   "?RebuildRooms@cPathPlanner@nPathPlanner@@QAEXXZ": "a01ffb30"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cPatternBrush.cpp": {
   "category": "game",
   "functions": {
