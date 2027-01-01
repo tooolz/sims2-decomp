@@ -39,13 +39,6 @@ public:
                                      const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
 };
 
-// Attributes that all nodes of an object graph share.
-class cObjectGraphNodeBehaviorTraits {  // guess
-public:
-    typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
-    static tAttributeMap& Attributes(unsigned long id = 0,
-                                     const nGZEvent::cAttributeInfo& info = nGZEvent::cAttributeInfo());  // guess
-};
 
 // Attributes that all composition tree nodes share.
 class cCompositionTreeNodeBehaviorTraits {  // guess
@@ -111,8 +104,6 @@ public:
 };
 
 // The attributes by name. The shape and light nodes have copies of their own for shared names.
-extern const nGZEvent::cAttributeInfo kGraphConnChanged;  // guess
-extern const nGZEvent::cAttributeInfo kSubordinateListChanged;  // guess
 extern const nGZEvent::cAttributeInfo kPartitioningUpdateReqStateChanged;  // guess
 extern const nGZEvent::cAttributeInfo kIncludeInPartitionStateChanged;  // guess
 extern const nGZEvent::cAttributeInfo kBoneID;  // guess
@@ -141,20 +132,6 @@ extern const nGZEvent::cAttributeInfo kLightConePenumbra;  // guess
 extern const nGZEvent::cAttributeInfo kViewerFOV;  // guess
 extern const nGZEvent::cAttributeInfo kViewerNearFarClip;  // guess
 
-// Registers one attribute when it is constructed.
-template <class Traits, unsigned long ID, const nGZEvent::cAttributeInfo& Info>
-struct cAttributeEntry {  // guess
-    // Not matching yet
-    cAttributeEntry() {
-        nGZEvent::cAttributeInfo info(Info);
-        Traits::Attributes(ID, info);
-    }
-};
-
-struct cObjectGraphNodeAttributes : public cEventAttributes {  // guess
-    cAttributeEntry<cObjectGraphNodeBehaviorTraits, 0x7b54c99c, kGraphConnChanged> mGraphConnChanged;  // guess
-    cAttributeEntry<cObjectGraphNodeBehaviorTraits, 0x1d05597b, kSubordinateListChanged> mSubordinateListChanged;  // guess
-};
 
 struct cCompositionTreeNodeAttributes : public cObjectGraphNodeAttributes {  // guess
     cAttributeEntry<cCompositionTreeNodeBehaviorTraits, 0x0a884a15, kPartitioningUpdateReqStateChanged> mPartitioningUpdateReqStateChanged;  // guess
@@ -223,7 +200,6 @@ std::map<unsigned long, nGZEvent::cAttributeInfo>& InheritedRefNodeAttributes() 
     return cTransformNodeBehaviorTraits::Attributes();
 }
 
-// Not matching yet
 cObjectGraphNodeBehaviorTraits::tAttributeMap& cObjectGraphNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cObjectGraphNodeAttributes>();
@@ -232,7 +208,6 @@ cObjectGraphNodeBehaviorTraits::tAttributeMap& cObjectGraphNodeBehaviorTraits::A
     return sAttributes;
 }
 
-// Not matching yet
 cCompositionTreeNodeBehaviorTraits::tAttributeMap& cCompositionTreeNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cCompositionTreeNodeAttributes>();
@@ -241,7 +216,6 @@ cCompositionTreeNodeBehaviorTraits::tAttributeMap& cCompositionTreeNodeBehaviorT
     return sAttributes;
 }
 
-// Not matching yet
 cTransformNodeBehaviorTraits::tAttributeMap& cTransformNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cTransformNodeAttributes>();
@@ -250,7 +224,6 @@ cTransformNodeBehaviorTraits::tAttributeMap& cTransformNodeBehaviorTraits::Attri
     return sAttributes;
 }
 
-// Not matching yet
 cShapeRefNodeBehaviorTraits::tAttributeMap& cShapeRefNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cShapeRefNodeAttributes>();
@@ -259,7 +232,6 @@ cShapeRefNodeBehaviorTraits::tAttributeMap& cShapeRefNodeBehaviorTraits::Attribu
     return sAttributes;
 }
 
-// Not matching yet
 cLightRefNodeBehaviorTraits::tAttributeMap& cLightRefNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cLightRefNodeAttributes>();
@@ -268,7 +240,6 @@ cLightRefNodeBehaviorTraits::tAttributeMap& cLightRefNodeBehaviorTraits::Attribu
     return sAttributes;
 }
 
-// Not matching yet
 cViewerRefNodeBehaviorTraits::tAttributeMap& cViewerRefNodeBehaviorTraits::Attributes(
     unsigned long id, const nGZEvent::cAttributeInfo& info) {
     RegisterAttributes<cViewerRefNodeAttributes>();
