@@ -1809,6 +1809,7 @@ void ShowNeighborInfo(uint32 id) {
 }
 
 cITSBusinessData* cTSWinProcManageBusiness::GetBusinessData() {
+    // guess: the game tail-jumps into the manager's slot 0x18 and returns null otherwise.
     if (mPtr98) return ((cITSBusinessManager*)(cIGZUnknown*)mPtr98)->GetBusinessData();  // guess
     return 0;
 }
