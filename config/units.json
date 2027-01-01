@@ -16065,10 +16065,16 @@
  "src/TS/cTSEffectParserDtors.cpp": {
   "category": "game",
   "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@std@@PAX@1@@Z": "a02c1410",
+   "??1?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??1cTSEffectsParser@@UAE@XZ": "a0bcd2e0",
    "??_GcTSEffectsParser@@UAEPAXI@Z": "a0bcd7e0",
    "??_GcTSLightingParserState@@UAEPAXI@Z": "a0b3d860"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1?$vector@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cTSEffectsParser@@UAE@XZ": "a0d20530"
+  },
   "profile": "cpp"
  },
  "src/TS/cTSEffectsCollection.cpp": {
