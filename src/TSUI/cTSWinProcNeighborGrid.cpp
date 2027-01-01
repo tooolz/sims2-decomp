@@ -796,7 +796,23 @@ public:
 
 class cTSWinProcEmployeePanel : public cIGZUnknown {  // guess
 public:
+    cTSWinProcEmployeePanel();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    bool Init(cIGZWin* child, cITSBusinessData* business, int lotNumber);  // guess
     void SetEmployees(const tShortList& employees);  // guess
+    char pad04[0xc4];
+};
+
+class cTSWinProcPricesPanel : public cIGZUnknown {  // guess
+public:
+    cTSWinProcPricesPanel();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    bool Init(cIGZWin* child, int lotNumber);  // guess
+    char pad04[0x5c];
 };
 
 class cTSWinProcManageBusiness : public cITSWinProcManageBusiness, public cIGZMessageTarget2, public cRZWinProc4 {  // guess
@@ -1809,7 +1825,7 @@ void ShowNeighborInfo(uint32 id) {
 }
 
 cITSBusinessData* cTSWinProcManageBusiness::GetBusinessData() {
-    // guess: tail-jump into the business manager's slot 0x18; null when there is no manager.
+    // guess: the game tail-jumps into the business manager's vtable slot 0x18, and returns null when there is no manager.
     if (mPtr98) return ((cITSBusinessManager*)(cIGZUnknown*)mPtr98)->GetBusinessData();  // guess
     return 0;
 }
@@ -1864,6 +1880,27 @@ void cTSWinProcManageBusiness::LoadRankFormats() {
     RegisterNotification(child, 0x40aa, mNotifF0);  // guess
     RegisterNotification(child, 0x50aa, mNotif110);  // guess
     RegisterNotification(child, 0x60aa, mNotif130);  // guess
+}
+
+void cTSWinProcManageBusiness::CreatePricesPanel() {
+    cRZAutoRefCount<cIGZWin> child;  // guess: out-parameter for the child window; the game releases it at the end
+    if (mWindow->GetChildAs2(0xac05, 0x5386d516, (void**)child.AsPPObj())) {
+        cTSWinProcPricesPanel* panel = new cTSWinProcPricesPanel();  // guess
+        mPtr178 = panel;
+        ((cTSWinProcPricesPanel*)(cIGZUnknown*)mPtr178)->Init((cIGZWin*)child, (int)mValue);  // guess
+    }
+}
+
+// Not matching yet
+void cTSWinProcManageBusiness::CreateEmployeePanel() {
+    cRZAutoRefCount<cIGZWin> child;  // guess: out-parameter for the child window; the game releases it at the end
+    if (mWindow->GetChildAs2(0xac03, 0x5386d516, (void**)child.AsPPObj())) {
+        cTSWinProcEmployeePanel* panel = new cTSWinProcEmployeePanel();  // guess
+        mPtr170 = panel;
+        // The game doesn't null-check the manager here either.
+        cITSBusinessData* business = ((cITSBusinessManager*)(cIGZUnknown*)mPtr98)->GetBusinessData();  // guess
+        ((cTSWinProcEmployeePanel*)(cIGZUnknown*)mPtr170)->Init((cIGZWin*)child, business, (int)mValue);  // guess
+    }
 }
 
 cTSWinProcManageBusiness* cTSWinProcManageBusiness::Create() {  // guess

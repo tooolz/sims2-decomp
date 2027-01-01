@@ -33635,6 +33635,7 @@
    "?ClearSelection@cTSWinProcGrid@@QAEXXZ": "a07486c3",
    "?CompareSimHandles@@YG_NHH@Z": "a06f1323",
    "?Create@cTSWinProcManageBusiness@@SAPAV1@XZ": "a06f2701",
+   "?CreatePricesPanel@cTSWinProcManageBusiness@@QAEXXZ": "a06f3778",
    "?CreateProfitBars@cTSWinProcManageBusiness@@QAEXXZ": "a06f3a22",
    "?CreateThumbnail@cTSWinProcNeighborGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@PAVcTSWinProcSimThumbnail@@@Z": "a06f200a",
    "?DestroyThumbnail@cTSWinProcCustomerGrid@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a06f2272",
@@ -33740,6 +33741,7 @@
    "?handlers@?1??SetId@cTSWinProcManageBusiness@@QAEXI@Z@4PAP82@AEXXZA": "a10ddb0c",
    "__ehhandler$??1cTSWinProcSimThumbnail@@UAE@XZ": "a0d18b50",
    "__ehhandler$?Create@cTSWinProcManageBusiness@@SAPAV1@XZ": "a0d5d5d8",
+   "__ehhandler$?CreatePricesPanel@cTSWinProcManageBusiness@@QAEXXZ": "a0d5d6bb",
    "__ehhandler$?Manage03@cTSWinProcManageBusiness@@UAE_NPAVcIGZUnknown@@J_N@Z": "a0d2565d",
    "__ehhandler$?ShowPage3@cTSWinProcManageBusiness@@QAEXXZ": "a0d2d28d",
    "__ehhandler$?ShowPage4@cTSWinProcManageBusiness@@QAEXXZ": "a0d2d28d"
