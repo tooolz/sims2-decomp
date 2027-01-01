@@ -44,6 +44,7 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 
 1. Pick a candidate with `python tools/claim.py list`. The offline `ts2.py next` command ignores reservations.
    For the quickest matches, `python tools/ts2.py repeats --solved` lists open functions with the same shape as a matched one, and names the source to follow.
+   The lists hide the functions in `config/skipped.txt`. The project leaves those alone, so don't match, reserve or describe them.
 2. Reserve it as described above. Replace the example address and symbols below with yours.
 3. Read it: `python tools/ts2.py show a0123450`. The first lines name matched functions of the same shape, if there are any. Read those sources first.
 4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`. Add `--diff` to see which instructions differ. Keep that output on your computer.
@@ -262,7 +263,9 @@ Most held pull requests miss one of these points. Maintainer rounds follow them 
 7. **No game data:** no disassembly or executable bytes, also not in issues, comments or automatic notes.
    Leave `config/fingerprints.csv` alone and report wrong function boundaries in an issue.
 8. **Reservations stay open** until the merge closes them. Give one up with `python tools/claim.py release NUMBER`.
-9. **Run the check** and fix what it reports: `python tools/preflight.py --submit NUMBER ...`. Read its warnings.
+9. **Tidy, then run the check.** `python tools/tidy.py` removes unused classes, wrong "Not matching yet" labels and byte
+   order marks. Commit, run `python tools/preflight.py --submit NUMBER ...`, and fix what it reports. Read its warnings.
+   It also stops on `throw()` that the game's destructor doesn't call for, unsorted config files and oversized batches.
 10. **If your pull request is held,** fix the cause on the same branch before pushing again.
 
 If a reservation was closed too early, reserve the function again with `python tools/claim.py start ADDRESS` and put the

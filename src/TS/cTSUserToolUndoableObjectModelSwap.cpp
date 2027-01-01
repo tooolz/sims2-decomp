@@ -1,14 +1,7 @@
 // cTSUserToolUndoableObjectModelSwap: undoable step that swaps object models.
 #include "IGZUnknown.h"
+#include "cIGZMessage2.h"
 #include <vector>
-
-class cIGZMessage2 : public cIGZUnknown {
-};
-
-class cIGZMessageTarget2 : public cIGZUnknown {
-public:
-    virtual bool DoMessage(cIGZMessage2* message);
-};
 
 class cITSObject : public cIGZUnknown {
 public:
@@ -173,11 +166,9 @@ public:
     std::vector<cVariantRef> mSwaps;  // guess
 };
 
-// Not matching yet
 cTSUserToolUndoableObjectModelSwap::~cTSUserToolUndoableObjectModelSwap() {
 }
 
-// Not matching yet
 uint32 cTSUserToolUndoableObjectModelSwap::CommitSelf() {
     ReverseAll();
     mSwaps.clear();
@@ -215,7 +206,6 @@ void cTSUserToolUndoableObjectModelSwap::SetModel(cITSObject* object, short mode
     object->Object238(0x2f, object->GetID(), &local, 0, 0);
 }
 
-// Not matching yet
 void cTSUserToolUndoableObjectModelSwap::ReverseAll() {
     for (std::vector<cVariantRef>::iterator it = mSwaps.begin(); it != mSwaps.end(); ++it) {
         cITSObject* object = it->mObject;
