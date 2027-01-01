@@ -745,6 +745,38 @@ public:
     virtual void GetEmployees(tShortList& employees);  // guess, slot 0x74
 };
 
+class cITSBusinessManager : public cIGZUnknown {  // guess
+public:
+    virtual void M03();
+    virtual void M04();
+    virtual void M05();
+    virtual cITSBusinessData* GetBusinessData();  // guess, slot 0x18
+};
+
+class cMoneyAnimation : public cIGZUnknown {  // guess
+public:
+    virtual void A03();
+    virtual void A04();
+    virtual void A05();
+    virtual void A06();
+    virtual void A07();
+    virtual void A08();
+    virtual void A09();
+    virtual void A10();
+    virtual void A11();
+    virtual void A12();
+    virtual void A13();
+    virtual void A14();
+    virtual void A15();
+    virtual void Play();  // guess, slot 0x40
+    virtual void A17();
+    virtual void A18();
+    virtual void A19();
+    virtual void A20();
+    virtual bool IsPlaying();  // guess, slot 0x54
+    virtual void A22();
+};
+
 class cTSWinProcCustomerPanel : public cIGZUnknown {  // guess
 public:
     virtual void C00(); virtual void C01(); virtual void C02(); virtual void C03();
@@ -769,6 +801,7 @@ public:
 
 class cTSWinProcManageBusiness : public cITSWinProcManageBusiness, public cIGZMessageTarget2, public cRZWinProc4 {  // guess
 public:
+    cTSWinProcManageBusiness();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -795,6 +828,18 @@ public:
     void RefreshState();  // guess
     void UpdateState();   // guess
     cITSBusinessData* GetBusinessData();  // guess
+    void PlayMoneyAnimation();  // guess
+    void SetProfitBar(int index, int value1, int value2, int value3);  // guess
+    void CreateProfitBars();  // guess
+    void CreateProfitBar(int index, int low, int high);  // guess
+    void LoadRankFormats();  // guess
+    void ShowNextSummary();  // guess
+    void CreatePricesPanel();  // guess
+    void CreateEmployeePanel();  // guess
+    void LoadBusiness();  // guess
+    void Show(bool value);  // guess
+    void CreateCustomerGrid();  // guess
+    static cTSWinProcManageBusiness* Create();  // guess
 
     char pad10[0x60];
     cRZStopwatch mTimer;  // guess
@@ -808,7 +853,13 @@ public:
     cManageRegistration mRegistration;  // guess
     cWinPtr<cIGZUnknown> mExtra;  // guess
     cRZAutoRefCount<cIGZUnknown> mPtrAc;  // guess
-    char padB0[0xa0];
+    char mNotifB0[0x14];  // guess: first rank-format notification slot
+    uint32 mRankLoaded;  // guess: set once the rank formats are registered
+    char mNotifB0Pad[8];  // guess
+    char mNotifD0[0x20];  // guess
+    char mNotifF0[0x20];  // guess
+    char mNotif110[0x20];  // guess
+    char mNotif130[0x20];  // guess
     cRZAutoRefCount<cIGZUnknown> mArray[6];  // guess
     char pad168[8];
     cRZAutoRefCount<cIGZUnknown> mPtr170;  // guess
@@ -1755,6 +1806,68 @@ void ShowNeighborInfo(uint32 id) {
     bool different = value != mode->GetCurrentSim();
     mode->SomeA4(window, different);
 }
+
+cITSBusinessData* cTSWinProcManageBusiness::GetBusinessData() {
+    if (mPtr98) return ((cITSBusinessManager*)(cIGZUnknown*)mPtr98)->GetBusinessData();  // guess
+    return 0;
+}
+
+void cTSWinProcManageBusiness::ShowPage5() {
+    // guess: the game tail-jumps into the prices panel's update helper; only the target differs from HidePage5.
+    if (mPtr178) ((cTSWinProcBuildBusinessPanel*)(cRZWinProc4*)(cIGZUnknown*)mPtr178)->UpdateSimMode();
+}
+
+void cTSWinProcManageBusiness::HidePage5() {
+    // guess: the game tail-jumps into a different helper here; same code shape as ShowPage5.
+    if (mPtr178) ((cTSWinProcBuildBusinessPanel*)(cRZWinProc4*)(cIGZUnknown*)mPtr178)->UpdateSimMode();
+}
+
+void cTSWinProcManageBusiness::PlayMoneyAnimation() {
+    // guess: the game reloads mExtra for the second call instead of keeping a local
+    if ((cIGZUnknown*)mExtra) {
+        if (!((cMoneyAnimation*)(cIGZUnknown*)mExtra)->IsPlaying()) ((cMoneyAnimation*)(cIGZUnknown*)mExtra)->Play();
+    }
+}
+
+void cTSWinProcManageBusiness::CreateProfitBars() {
+    for (int i = 0; i < 6; i++) CreateProfitBar(i, -1000, 1000);  // guess
+}
+
+class cITSProfitBar : public cIGZUnknown {  // guess
+public:
+    virtual void ProfitBar_3();  // guess
+    virtual void ProfitBar_4();  // guess
+    virtual void ProfitBar_5();  // guess
+    virtual void SetMinValue(int value);  // guess
+    virtual void SetMaxValue(int value);  // guess
+    virtual void SetValue(int value, int notify, int animate);  // guess
+};
+
+void cTSWinProcManageBusiness::SetProfitBar(int index, int value1, int value2, int value3) {
+    cITSProfitBar* bar = static_cast<cITSProfitBar*>((cIGZUnknown*)mArray[index]);  // guess
+    if (bar) {
+        bar->SetMinValue(value1);
+        bar->SetMaxValue(value2);
+        bar->SetValue(value3, 0, 0);
+    }
+}
+
+void cTSWinProcManageBusiness::LoadRankFormats() {
+    cIGZWin* child = mWindow->GetChildByID(0xac01);  // guess
+    if (!child) return;
+    if (mRankLoaded) return;  // guess: the game checks this flag before registering again
+    RegisterNotification(child, 0x20aa, mNotifB0);  // guess
+    RegisterNotification(child, 0x30aa, mNotifD0);  // guess
+    RegisterNotification(child, 0x40aa, mNotifF0);  // guess
+    RegisterNotification(child, 0x50aa, mNotif110);  // guess
+    RegisterNotification(child, 0x60aa, mNotif130);  // guess
+}
+
+cTSWinProcManageBusiness* cTSWinProcManageBusiness::Create() {  // guess
+    return new cTSWinProcManageBusiness();
+}
+
+cTSWinProcManageBusiness::cTSWinProcManageBusiness() {}  // guess: stands in for the constructor, so the vtable is emitted here
 
 void cTSWinProcManageBusiness::ShowPage3() {
     cCompareSimHandles compare;
