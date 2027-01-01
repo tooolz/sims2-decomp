@@ -1,4 +1,4 @@
-// Deleting destructors of the effect script parsers.
+// Deleting destructors of the effect script parsers (cTSEffectsParser, cTSLightingParserState).
 // The complete-object destructor of cTSEffectsParser is compiler-generated; the source below only
 // describes the class so that the compiler emits the same destruction sequence as the game.
 #include "IGZUnknown.h"
