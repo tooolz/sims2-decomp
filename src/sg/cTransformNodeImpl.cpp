@@ -11,4 +11,12 @@ void cTransformNodeImpl::SetTransform(cITransformNode* node, const cTransform& t
     UpdateTransform(node);
 }
 
+// Clones the node's own state on top of what the base class already copied.
+void cTransformNodeImpl::CloneInto(cITransformNode* source, cITransformNode* copy, cTransformNodeImpl* copyImpl,
+                                   uint32 mode, cICloneContext* context) const {
+    cCompositionTreeNodeImpl::CloneInto(source, copy, copyImpl, mode, context);
+    copyImpl->mUnknown1c = mUnknown1c;
+    copyImpl->mTransform = mTransform;
+}
+
 }  // namespace nGZSceneGraph

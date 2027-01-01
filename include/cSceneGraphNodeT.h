@@ -91,6 +91,9 @@ public:
     void Write(cICompositionTreeNode* node, cSGStream& stream);                            // guess
     bool IsKindOf(uint32 id);                                                              // guess
     void SetFlag(int flag, bool value);                                                    // guess
+    void CloneInto(cICompositionTreeNode* source, cICompositionTreeNode* copy,
+                   cCompositionTreeNodeImpl* copyImpl, uint32 mode,
+                   cICloneContext* context) const;  // guess
     cNodeRange ConstDescendants(cICompositionTreeNode* node, uint32 order, uint32 filter);  // guess
     cNodeRange Descendants(cICompositionTreeNode* node, uint32 order, uint32 filter);       // guess
     cAttributeEntryRange AttributeEntries(uint32 kind);                                    // guess

@@ -43796,6 +43796,7 @@
  "src/sg/cTransformNodeImpl.cpp": {
   "category": "game",
   "functions": {
+   "?CloneInto@cTransformNodeImpl@nGZSceneGraph@@QBEXPAVcITransformNode@2@0PAV12@IPAVcICloneContext@2@@Z": "a0a3ae50",
    "?SetTransform@cTransformNodeImpl@nGZSceneGraph@@QAEXPAVcITransformNode@2@ABUcTransform@2@@Z": "a0a3abb0"
   },
   "locals": {},

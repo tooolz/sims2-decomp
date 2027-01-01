@@ -408,6 +408,7 @@ extern cRZPagePool gMaterialHandleIteratorPool;  // guess
 
 class cMaterialHandleIterator {
 public:
+    virtual ~cMaterialHandleIterator();  // guess
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
@@ -434,10 +435,14 @@ void cMaterialHandleIterator::operator delete(void* ptr) {
     }
 }
 
+cMaterialHandleIterator::~cMaterialHandleIterator() {
+}
+
 extern cRZPagePool gRenderShaderContextIteratorPool;  // guess
 
 class cRenderShaderContextIterator {
 public:
+    virtual ~cRenderShaderContextIterator();  // guess
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
@@ -464,10 +469,14 @@ void cRenderShaderContextIterator::operator delete(void* ptr) {
     }
 }
 
+cRenderShaderContextIterator::~cRenderShaderContextIterator() {
+}
+
 extern cRZPagePool gShaderIteratorPool;  // guess
 
 class cShaderIterator {
 public:
+    virtual ~cShaderIterator();  // guess
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
@@ -494,10 +503,14 @@ void cShaderIterator::operator delete(void* ptr) {
     }
 }
 
+cShaderIterator::~cShaderIterator() {
+}
+
 extern cRZPagePool gTextureHandleIteratorPool;  // guess
 
 class cTextureHandleIterator {
 public:
+    virtual ~cTextureHandleIterator();  // guess
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
@@ -522,6 +535,9 @@ void cTextureHandleIterator::operator delete(void* ptr) {
         else if (page->mUsedCount == 0x4000005f)
             gTextureHandleIteratorPool.ReusePage(page);
     }
+}
+
+cTextureHandleIterator::~cTextureHandleIterator() {
 }
 
 extern cRZPagePool gStringHandleIteratorPool;  // guess

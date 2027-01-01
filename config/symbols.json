@@ -10901,6 +10901,7 @@
  "?ClipRect@cRZRect@@QAEXABU1@0@Z": "a0150e20",
  "?ClipToWorld@cViewerRefNodeImpl@nGZSceneGraph@@QAE?AUcVector3@@PAVcIViewerRefNode@2@IABU3@@Z": "a0a67cb0",
  "?ClipboardWndProc@@YGJPAUHWND__@@IIJ@Z": "a0c6e73f",
+ "?CloneInto@cCompositionTreeNodeImpl@nGZSceneGraph@@QBEXPAVcICompositionTreeNode@2@0PAV12@IPAVcICloneContext@2@@Z": "a0a384f0",
  "?CloneInto@cExplicitBoundNodeImpl@nGZSceneGraph@@QBEXPAVcIExplicitBoundNode@2@0PAV12@IPAVcICloneContext@2@@Z": "a0a4bf40",
  "?CloneInto@cLightRefNodeImpl@nGZSceneGraph@@QBEXPAVcILightRefNode@2@0PAV12@IPAVcICloneContext@2@@Z": "a0a631f0",
  "?CloneInto@cShapeRefNodeImpl@nGZSceneGraph@@QBEXPAVcIShapeRefNode@2@0PAV12@IPAVcICloneContext@2@@Z": "a0a57d00",
