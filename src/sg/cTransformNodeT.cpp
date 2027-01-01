@@ -17,6 +17,13 @@ enum eCloneMode {  // guess
     kCloneEmpty = 2  // guess
 };
 
+// The game initializes a 0x7fffffff sentinel at 0x1c before the transform,
+// then stores the identity transform (translation 0,0,0; orientation 0,0,0,1).
+cTransformNodeImpl::cTransformNodeImpl()
+    : mUnknown1c(0x7fffffff),  // guess
+      mTransform{{0, 0, 0}, {0, 0, 0, 1}} {  // guess
+}
+
 // Attributes that all transform nodes share.
 class cTransformNodeBehaviorTraits {
 public:
