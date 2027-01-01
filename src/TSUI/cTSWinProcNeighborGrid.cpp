@@ -1832,6 +1832,7 @@ void cTSWinProcManageBusiness::PlayMoneyAnimation() {
 }
 
 void cTSWinProcManageBusiness::CreateProfitBars() {
+    // guess: one bar per rank slot, all sharing the same full-range limits.
     for (int i = 0; i < 6; i++) CreateProfitBar(i, -1000, 1000);  // guess
 }
 
