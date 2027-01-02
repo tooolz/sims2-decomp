@@ -128,16 +128,13 @@ public:
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIChannelTypeXYZ* Instance();
-    static cIGZUnknown* InstanceUnknown();  // guess
 
     static cRZAutoRefCount<cIChannelTypeXYZ> sInstance;  // guess
 };
 
-cIGZUnknown* cChannelTypeXYZ::InstanceUnknown() {
-    cIChannelTypeXYZ* instance = Instance();
-    if (!instance) return 0;
-    return static_cast<cIGZUnknown*>(instance);
-}
+// InstanceUnknown lives in src/sg/cChannelTypeXYZ.cpp: with Instance() defined in
+// this translation unit the compiler inlines it, so the 20-byte accessor the game
+// has cannot be reproduced here.
 
 cIChannelTypeXYZ* cChannelTypeXYZ::Instance() {
     if (!sInstance) sInstance = new cChannelTypeXYZ;

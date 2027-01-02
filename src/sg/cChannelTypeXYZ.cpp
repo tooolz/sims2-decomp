@@ -1,6 +1,7 @@
 #include "IGZUnknown.h"
 
-// The static InstanceUnknown accessor for cChannelTypeXYZ.
+// The static InstanceUnknown accessor for cChannelTypeXYZ (returns the
+// cIGZUnknown view of the singleton channel-type object).
 //
 // This lives in its own source file on purpose: the matching Instance()
 // definition is in src/sg/cChannelTypes.cpp, and InstanceUnknown only sees the
