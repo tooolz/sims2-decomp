@@ -147,9 +147,19 @@ public:
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIChannelTypeQ* Instance();
+    static cIGZUnknown* InstanceUnknown();  // guess
 
     static cRZAutoRefCount<cIChannelTypeQ> sInstance;  // guess
 };
+
+cIGZUnknown* cChannelTypeQ::InstanceUnknown() {  // guess
+    cIChannelTypeQ* instance = Instance();
+    if (!instance) return 0;
+    // The game reads the sub-object offset dynamically from the per-object table in
+    // the first member of the instance instead of encoding a constant; the value is
+    // negative for this class, so the returned pointer lies before the instance.
+    return (cIGZUnknown*)((char*)instance + *(int*)(*(char**)instance + 4));
+}
 
 cIChannelTypeQ* cChannelTypeQ::Instance() {
     if (!sInstance) sInstance = new cChannelTypeQ;

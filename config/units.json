@@ -42539,6 +42539,14 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cChannelTypes_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?InstanceUnknown@cChannelTypeQ@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dd970"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChoreoHandlerAnim.cpp": {
   "category": "game",
   "functions": {
