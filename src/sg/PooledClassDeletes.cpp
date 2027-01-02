@@ -515,6 +515,7 @@ public:
     static void operator delete(void* ptr);
 };
 
+// Empty body: the compiler only stores the vtable pointer.
 cTextureHandleIterator::~cTextureHandleIterator() {
 }
 
