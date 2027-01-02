@@ -120,6 +120,7 @@ public:
 
 class cBoundedNodeImpl : public cTransformNodeImpl {
 public:
+    cBoundedNodeImpl();
     cResourceTypeInfo GetTypeInfo();                               // guess
     void Read(cITransformNode* node, cSGReader& reader);           // guess
     void Write(cITransformNode* node, cSGStream& stream);          // guess

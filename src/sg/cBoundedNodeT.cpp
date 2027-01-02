@@ -15,6 +15,20 @@ bool cBoundedNodeImpl::IsKindOf(uint32 id) {
     return id == 0x7d14eb66 || cTransformNodeImpl::IsKindOf(id);
 }
 
+// The game's constructor of this class is not recorded in the symbol table, so this body is a guess.
+// Not matching yet
+cBoundedNodeImpl::cBoundedNodeImpl() {
+    mUnknown3c[0] = 0;
+    mUnknown3c[1] = 0;
+    mBounds.mMin.x = 0;
+    mBounds.mMin.y = 0;
+    mBounds.mMin.z = 0;
+    mBounds.mMax.x = 0;
+    mBounds.mMax.y = 0;
+    mBounds.mMax.z = 0;
+    mBounds.mValid = true;  // guess: the game stores a full float word (1.0) at 0x5c here.
+}
+
 template <class I, class Impl>
 bool cTransformNodeT<I, Impl>::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

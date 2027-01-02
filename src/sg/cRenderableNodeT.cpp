@@ -3,6 +3,12 @@
 
 namespace nGZSceneGraph {
 
+cRenderableNodeImpl::cRenderableNodeImpl() {
+    mUnknown60[0] = 1;
+    mUnknown60[1] = 0;
+    mUnknown60[3] = 0;
+}
+
 bool cExplicitBoundNodeImpl::IsKindOf(uint32 id) {
     return id == 0x7d3a2385 || cBoundedNodeImpl::IsKindOf(id);
 }

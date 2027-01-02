@@ -2411,6 +2411,7 @@
  "??0cBigClass@@QAE@XZ": "a0619068",
  "??0cBlockCommand@@QAE@XZ": "a0af7750",
  "??0cBoneDataExtension@nGZSceneGraph@@QAE@XZ": "a0a980a0",
+ "??0cBoundedNodeImpl@nGZSceneGraph@@QAE@XZ": "a0a3b290",
  "??0cBoundingVolumeBuilder@nGZSceneGraph@@QAE@XZ": "a0a84b20",
  "??0cBridgeList@@QAE@XZ": "a01b905f",
  "??0cBufferManagerPtr@@QAE@XZ": "a06754b3",

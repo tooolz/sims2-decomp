@@ -410,7 +410,13 @@ class cMaterialHandleIterator {
 public:
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
+    // guess: the game's objects of this class carry a vftable, so the class had a virtual destructor.
+    virtual ~cMaterialHandleIterator();
 };
+
+// guess: the game's destructor only re-stores the vftable; the class had no data members of its own.
+cMaterialHandleIterator::~cMaterialHandleIterator() {
+}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cMaterialHandleIterator::operator new(uint32 size) {
@@ -440,7 +446,13 @@ class cRenderShaderContextIterator {
 public:
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
+    // guess: the game's objects of this class carry a vftable, so the class had a virtual destructor.
+    virtual ~cRenderShaderContextIterator();
 };
+
+// guess: the game's destructor only re-stores the vftable; the class had no data members of its own.
+cRenderShaderContextIterator::~cRenderShaderContextIterator() {
+}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cRenderShaderContextIterator::operator new(uint32 size) {
@@ -470,7 +482,13 @@ class cShaderIterator {
 public:
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
+    // guess: the game's objects of this class carry a vftable, so the class had a virtual destructor.
+    virtual ~cShaderIterator();
 };
+
+// guess: the game's destructor only re-stores the vftable; the class had no data members of its own.
+cShaderIterator::~cShaderIterator() {
+}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cShaderIterator::operator new(uint32 size) {
@@ -500,7 +518,13 @@ class cTextureHandleIterator {
 public:
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
+    // guess: the game's objects of this class carry a vftable, so the class had a virtual destructor.
+    virtual ~cTextureHandleIterator();
 };
+
+// guess: the game's destructor only re-stores the vftable; the class had no data members of its own.
+cTextureHandleIterator::~cTextureHandleIterator() {
+}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cTextureHandleIterator::operator new(uint32 size) {

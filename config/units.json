@@ -43588,6 +43588,7 @@
   "functions": {
    "??0?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0a60a20",
    "??0?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@QAE@XZ": "a0a54070",
+   "??0cRenderableNodeImpl@nGZSceneGraph@@QAE@XZ": "a0adfff0",
    "??_G?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAEPAXI@Z": "a0a61050",
    "??_G?$cShapeRefNodeT@VcIShapeRefNode@nGZSceneGraph@@VcShapeRefNodeImpl@2@@nGZSceneGraph@@UAEPAXI@Z": "a0a547e0",
    "?AttributeEntries@?$cLightRefNodeT@VcILightRefNode@nGZSceneGraph@@VcLightRefNodeImpl@2@@nGZSceneGraph@@UAE?AUcAttributeEntryRange@2@I@Z": "a0a611d0",
