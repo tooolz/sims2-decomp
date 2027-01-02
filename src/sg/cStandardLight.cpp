@@ -330,6 +330,13 @@ void cPointLight::CopyTo(cPointLight* copy, uint32 mode) {
     copy->mUnknown70 = mUnknown70;
 }
 
+void cLinearFogLight::CopyTo(cLinearFogLight* copy, uint32 mode) {
+    cLightT<cILinearFogLight, 2000>::CopyTo(copy, mode);
+    copy->mUnknown4c = mUnknown4c;
+    copy->mUnknown5c = mUnknown5c;
+}
+
+
 cResourceTypeInfo cPointLight::GetTypeInfo() {
     return cResourceTypeInfo(new cRZString("cPointLight"), 0xc9c81ba9, 5);
 }

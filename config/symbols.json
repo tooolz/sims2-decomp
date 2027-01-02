@@ -11379,6 +11379,7 @@
  "?CopyThumbnailImage@@YAXPAVcIGZBuffer@@0H@Z": "a074437e",
  "?CopyThumbnailImage@@YA_NPAVcIGZBuffer@@0H@Z": "a074437e",
  "?CopyTo@?$cLightT@VcILight@nGZSceneGraph@@$0PKA@@nGZSceneGraph@@QAEXPAV12@I@Z": "a03a57a0",
+ "?CopyTo@?$cLightT@VcILinearFogLight@nGZSceneGraph@@$0HNA@@nGZSceneGraph@@QAEXPAV12@I@Z": "a03a57a0",
  "?CopyTo@?$cLightT@VcIStandardLight@nGZSceneGraph@@$0A@@nGZSceneGraph@@QAEXPAV12@I@Z": "a03a57a0",
  "?CopyTo@?$cLightT@VcITextureLight@nGZSceneGraph@@$0DOI@@nGZSceneGraph@@QAEXPAV12@I@Z": "a03a57a0",
  "?CopyTo@cAmbientLight@nGZSceneGraph@@QAEXPAV12@I@Z": "a0a47eb0",
