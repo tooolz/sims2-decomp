@@ -72,7 +72,7 @@ public:
     virtual void GeometryNode43();
     virtual void GeometryNode44();
     virtual void GeometryNode45();
-    virtual void GeometryNode46();
+    virtual uint32 GeometryNode46(uint32 index);  // guess: returns the name data of the element at index
     virtual void GeometryNode47();
     virtual void GeometryNode48();
     virtual void GeometryNode49();

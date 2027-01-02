@@ -54,7 +54,8 @@ public:
 
 class cIGeometryRender : public cIGZUnknown {  // guess
 public:
-    virtual void Render03(); virtual void Render04(); virtual void Render05();
+    virtual void Render03(); virtual void Render04();
+    virtual void* Render05(uint32 index);  // guess: returns the element at index
     virtual void Render06(); virtual void Render07();
     virtual uint32 Render(uint32 index, void* context, unsigned char hardware, unsigned char flag);  // guess
 };
@@ -70,6 +71,7 @@ public:
     virtual bool Behavior06(uint32 type, uint32 data, uint32 header);                          // guess
 
     void SetUnknown124(uint32 value);      // guess
+    virtual uint32 GeometryNode46(uint32 index);  // guess: vtable slot 46
     const char* GetName45(uint32 index);   // guess
     const char* GetName47(uint32 index);   // guess
     const char* GetName48(uint32 index);   // guess
@@ -165,6 +167,10 @@ void cGeometryNode::SetUnknown124(uint32 value) {
     reinterpret_cast<cIGeometryNodeUnknown34*>(this)->Unknown34();
 }
 
+uint32 cGeometryNode::GeometryNode46(uint32 index) {
+    return mElements[index].mName.mData;
+}
+
 const char* cGeometryNode::GetName45(uint32 index) {
     cGeometryElement* element = &mElements[index];
     return element->mName.GetName();
@@ -176,6 +182,10 @@ const char* cGeometryNode::GetName47(uint32 index) {
 
 const char* cGeometryNode::GetName48(uint32 index) {
     return mNames118[index].GetName();
+}
+
+void* cIGeometryRender::Render05(uint32 index) {
+    return reinterpret_cast<cGeometryRenderView*>(this)->mElements + index;
 }
 
 uint32 cIGeometryRender::Render(uint32 index, void* context, unsigned char hardware, unsigned char flag) {
