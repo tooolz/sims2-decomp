@@ -128,9 +128,16 @@ public:
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cIChannelTypeXYZ* Instance();
+    static cIGZUnknown* InstanceUnknown();  // guess
 
     static cRZAutoRefCount<cIChannelTypeXYZ> sInstance;  // guess
 };
+
+cIGZUnknown* cChannelTypeXYZ::InstanceUnknown() {
+    cIChannelTypeXYZ* instance = Instance();
+    if (!instance) return 0;
+    return static_cast<cIGZUnknown*>(instance);
+}
 
 cIChannelTypeXYZ* cChannelTypeXYZ::Instance() {
     if (!sInstance) sInstance = new cChannelTypeXYZ;

@@ -61,6 +61,7 @@ public:
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannelCubicKeys* Create();  // guess
+    static uint32 ClassId();  // guess
 
     char mUnknown[0x90];  // guess: only the size is known
 };
@@ -95,6 +96,7 @@ public:
     virtual uint32 Release();
     virtual cResourceTypeInfo GetTypeInfo();  // guess
     static cISharedChannel* Create();  // guess
+    static uint32 ClassId();  // guess
 
     char mUnknown[0xe8];  // guess: only the size is known
 };
@@ -124,6 +126,7 @@ public:
     static void* operator new(size_t size);  // allocates from the pool of this class
     static void operator delete(void* object);
     static cIGZUnknown* Create();  // guess
+    static uint32 ClassId();  // guess
 
     char mUnknown[0x90];  // guess: only the size is known
 };
@@ -407,6 +410,18 @@ cIIKChain* cIKChain::Create() {
 
 cIGZUnknown* cChannelFunctionHair::Create() {
     return new cChannelFunctionHair;
+}
+
+uint32 cSharedChannelCubicKeys::ClassId() {
+    return 0x5d35d710;
+}
+
+uint32 cSharedChannelFunctionHair::ClassId() {
+    return 0x8c1eb8dc;
+}
+
+uint32 cChannelFunctionHair::ClassId() {
+    return 0xcc1e854c;
 }
 
 cIGZUnknown* cPathDataLinear::Create() {

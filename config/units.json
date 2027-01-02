@@ -42578,6 +42578,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/sg/cChannelTypeXYZ.cpp": {
+  "category": "game",
+  "functions": {
+   "?InstanceUnknown@cChannelTypeXYZ@nGZSceneDBAnim@@SAPAVcIGZUnknown@@XZ": "a09dd4e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cChannelTypes.cpp": {
   "category": "game",
   "functions": {
