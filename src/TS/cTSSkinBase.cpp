@@ -23,7 +23,7 @@ namespace nTSCASCore {
 
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;  // guess
-typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > tEntryName;  // guess
+typedef std::string tEntryName;  // guess
 
 class cITSPropertySet;
 
@@ -149,6 +149,13 @@ void cTSSkinBase::SetProduct(uint16 product) {
         mProduct = 0;
 }
 
+void cTSSkinBase::SetName(const char* name) {
+    if (!name)
+        mName.clear();
+    else
+        mName.assign(name);
+}
+
 // Not matching yet
 cTSSkinBase::~cTSSkinBase() {}
 
@@ -175,6 +182,31 @@ void cTSSkinBase::CopyFrom(cTSSimOutfitData* data) {
     SetUnknown10(data->GetUnknown10());
     SetProduct(data->GetProduct());
     SetPriority(data->GetPriority());
+}
+
+const char* SkinNameOf(uint32 part) {  // guess
+    switch (part) {
+    case 0: return "face";
+    case 1: return "body";
+    case 2: return "face";  // The game duplicates this case too.
+    case 3: return "ears";
+    case 4: return "tail";
+    default: return "";
+    }
+}
+
+uint32 BodyPartOf(uint32 part, uint32 flags) {  // guess
+    if (part == 1)
+        return 0;
+    if (flags == 2)
+        return 2;
+    if (flags == 8)
+        return 1;
+    if (flags & 0x280)
+        return 3;
+    if (flags & 0x3d40)
+        return 4;
+    return 2;
 }
 
 }  // namespace nTSCASCore
