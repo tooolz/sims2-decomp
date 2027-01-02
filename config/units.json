@@ -43108,6 +43108,20 @@
   },
   "profile": "cpp"
  },
+ "src/sg/cGeometryBuilder.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cGeometryBuilder@nGZSceneGraph@@QAE@XZ": "a0a44b50",
+   "?AttributeIDs@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$4PPPPPPPM@7AE?AUcAttributeIDList@2@XZ": "a0a44c4b",
+   "?AttributeInfo@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$4PPPPPPPM@7AE?AUcAttributeInfo@2@K@Z": "a0a44ec9",
+   "?Behavior03@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$4PPPPPPPM@7AEXIIII@Z": "a0a45221",
+   "?Behavior06@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$4PPPPPPPM@7AE_NIII@Z": "a0a450d7",
+   "?NumAttributes@?$cAbstractBehaviorTypeT@VcIGeometryBuilderV@nGZSceneGraph@@VcRefSingleThreaded@nGZEvent@@@nGZEvent@@$4PPPPPPPM@7AEIXZ": "a0a452a6",
+   "?QueryInterface@cGeometryBuilder@nGZSceneGraph@@$4PPPPPPPM@M@AE_NIPAPAX@Z": "a0a45304"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/sg/cGeometryDataContainer.cpp": {
   "category": "game",
   "functions": {

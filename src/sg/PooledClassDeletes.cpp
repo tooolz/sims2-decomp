@@ -408,9 +408,14 @@ extern cRZPagePool gMaterialHandleIteratorPool;  // guess
 
 class cMaterialHandleIterator {
 public:
+    virtual ~cMaterialHandleIterator();
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// guess: the game's destructor only resets the vtable pointer, so the class has no
+// base with a vtable and only trivial members.
+cMaterialHandleIterator::~cMaterialHandleIterator() {}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cMaterialHandleIterator::operator new(uint32 size) {
@@ -438,9 +443,14 @@ extern cRZPagePool gRenderShaderContextIteratorPool;  // guess
 
 class cRenderShaderContextIterator {
 public:
+    virtual ~cRenderShaderContextIterator();
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// guess: the game's destructor only resets the vtable pointer, so the class has no
+// base with a vtable and only trivial members.
+cRenderShaderContextIterator::~cRenderShaderContextIterator() {}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cRenderShaderContextIterator::operator new(uint32 size) {
@@ -468,9 +478,14 @@ extern cRZPagePool gShaderIteratorPool;  // guess
 
 class cShaderIterator {
 public:
+    virtual ~cShaderIterator();
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// guess: the game's destructor only resets the vtable pointer, so the class has no
+// base with a vtable and only trivial members.
+cShaderIterator::~cShaderIterator() {}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cShaderIterator::operator new(uint32 size) {
@@ -498,9 +513,14 @@ extern cRZPagePool gTextureHandleIteratorPool;  // guess
 
 class cTextureHandleIterator {
 public:
+    virtual ~cTextureHandleIterator();
     static void* operator new(uint32 size);
     static void operator delete(void* ptr);
 };
+
+// guess: the game's destructor only resets the vtable pointer, so the class has no
+// base with a vtable and only trivial members.
+cTextureHandleIterator::~cTextureHandleIterator() {}
 
 // Pops a block from the pool's current page free list; the size argument is unused.
 void* cTextureHandleIterator::operator new(uint32 size) {
