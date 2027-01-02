@@ -31,7 +31,7 @@ cTransformNodeImpl::cTransformNodeImpl() {  // guess
     mTransform.mOrientation.w = 1.0f;
 }
 
-// Attributes that all transform nodes share.
+// Attributes that all transform nodes share (guess: class name).
 class cTransformNodeBehaviorTraits {
 public:
     typedef std::map<unsigned long, nGZEvent::cAttributeInfo> tAttributeMap;  // guess
