@@ -1,4 +1,5 @@
 // nGZSceneGraph::cGeometryBuilder: the shared base of the scene graph's geometry builders.
+// (profile cpp differs from the cpp_ob1 sibling builder units, hence its own file)
 // Own file: the claim's profile (cpp) differs from the cpp_ob1 profile of the sibling
 // builder units, so the constructor lives here on its own.
 #include "IGZUnknown.h"
